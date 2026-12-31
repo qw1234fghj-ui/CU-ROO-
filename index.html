@@ -10,9 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #0b1120;
-      --bg-card: #111827;
-      --bg-elevated: #1e293b;
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f5f9;
       --amber: #f59e0b;
       --amber-dark: #d97706;
       --emerald: #10b981;
@@ -20,10 +20,9 @@
     body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg-main);
-      color: #f8fafc;
+      color: #0f172a;
       scroll-behavior: smooth;
     }
-    /* شريط التحذير العلوي المائل */
     .hazard-stripe {
       height: 8px;
       background: repeating-linear-gradient(
@@ -34,12 +33,11 @@
         #0f172a 28px
       );
     }
-    /* خلفية الشبكة الداكنة الدقيقة */
-    .dark-grid-bg {
-      background-color: #0b1120;
+    .light-grid-bg {
+      background-color: #ffffff;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
       background-size: 36px 36px;
     }
     .tab-btn-active {
@@ -60,25 +58,24 @@
       border-color: #f59e0b !important;
       background-color: rgba(245, 158, 11, 0.12) !important;
     }
-    /* تخصيص شريط التمرير */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0b1120; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
   </style>
 </head>
-<body class="dark-grid-bg antialiased selection:bg-amber-500 selection:text-slate-950">
+<body class="light-grid-bg antialiased selection:bg-amber-500 selection:text-slate-950">
 
   <!-- شريط التحذير العلوي -->
   <div class="hazard-stripe sticky top-0 z-50"></div>
 
-  <!-- الهيدر المطابق للصورة -->
-  <header class="bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-800/80 sticky top-[8px] z-40">
+  <!-- الهيدر -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-[8px] z-40">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <!-- اليمين: الشعار والعنوان -->
-      <a href="#top" class="flex items-center gap-3">
+      <a href="#top" onclick="navigateTo('home'); return false;" class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-amber-500 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
-          <!-- أيقونة الدرع مع علامة التعجب -->
           <svg viewBox="0 0 24 24" class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             <line x1="12" y1="8" x2="12" y2="12"/>
@@ -86,15 +83,14 @@
           </svg>
         </div>
         <div class="text-right">
-          <div class="font-black text-base md:text-lg leading-tight text-white">
+          <div class="font-black text-base md:text-lg leading-tight text-slate-900">
             سلامة الرميلة <span class="text-amber-500">HSE</span>
           </div>
-          <div class="text-xs text-slate-400 font-semibold">حقل الرميلة النفطي • ROO</div>
+          <div class="text-xs text-slate-600 font-semibold">حقل الرميلة النفطي • ROO</div>
         </div>
       </a>
 
-      <!-- اليسار: زر قائمة الهامبرغر -->
-      <button onclick="toggleMenu()" aria-label="فتح القائمة" class="p-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700/70 text-slate-200 transition">
+      <button onclick="toggleMenu()" aria-label="فتح القائمة" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 transition">
         <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <line x1="4" y1="6" x2="20" y2="6"/>
           <line x1="4" y1="12" x2="20" y2="12"/>
@@ -103,166 +99,151 @@
       </button>
     </div>
 
-    <!-- القائمة المنسدلة (Mobile / Desktop) -->
-    <nav id="mobile-menu" class="hidden bg-[#0f172a] border-t border-slate-800 px-4 py-4">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-2 text-sm font-bold">
-        <a href="#activities" onclick="toggleMenu()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-slate-800 transition text-center">الأنشطة والمخاطر</a>
-        <a href="#gas-testing" onclick="toggleMenu()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-slate-800 transition text-center">فحص الغازات</a>
-        <a href="#rescue" onclick="toggleMenu()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-slate-800 transition text-center">فريق الإنقاذ</a>
-        <a href="#supervisors" onclick="toggleMenu()" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-slate-800 transition text-center">مشرفي السلامة (HSE)</a>
-        <a href="#emergency" onclick="toggleMenu()" class="px-4 py-3 rounded-xl bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white border border-red-500/40 transition text-center">الطوارئ</a>
-        <a href="#ptw" onclick="toggleMenu()" class="px-4 py-3 rounded-xl bg-amber-500/15 text-amber-400 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/40 transition text-center">تصاريح العمل (PTW)</a>
+    <nav id="mobile-menu" class="hidden bg-slate-50 border-t border-slate-200 px-4 py-4">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-2 text-sm font-bold">
+        <button type="button" onclick="navigateTo('home'); toggleMenu();" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-slate-950 border border-slate-200 transition text-center">الرئيسية</button>
+        <button type="button" onclick="navigateTo('activities'); toggleMenu();" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-slate-950 border border-slate-200 transition text-center">الأنشطة والمخاطر</button>
+        <button type="button" onclick="navigateTo('gas-testing'); toggleMenu();" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-slate-950 border border-slate-200 transition text-center">فحص الغازات</button>
+        <button type="button" onclick="navigateTo('rescue'); toggleMenu();" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-slate-950 border border-slate-200 transition text-center">فريق الإنقاذ</button>
+        <button type="button" onclick="navigateTo('supervisors'); toggleMenu();" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-slate-950 border border-slate-200 transition text-center">مشرفي السلامة</button>
+        <button type="button" onclick="navigateTo('emergency'); toggleMenu();" class="px-4 py-3 rounded-xl bg-red-600/20 text-red-600 hover:bg-red-600 hover:text-white border border-red-500/40 transition text-center">الطوارئ</button>
+        <button type="button" onclick="navigateTo('ptw'); toggleMenu();" class="px-4 py-3 rounded-xl bg-amber-500/15 text-amber-600 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/40 transition text-center">تصاريح PTW</button>
       </div>
     </nav>
   </header>
 
-  <!-- القسم الرئيسي (Hero Section) المطابق للصورة -->
-  <main id="top" class="max-w-3xl mx-auto px-4 pt-12 pb-10 text-center">
-    <!-- الشارة العلوية -->
-    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-400 text-xs md:text-sm font-bold mb-7 shadow-lg">
+  <!-- القسم الرئيسي (Hero Section) -->
+  <main id="page-home" class="page-section active max-w-3xl mx-auto px-4 pt-12 pb-10 text-center">
+    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-100 border border-amber-500/40 text-amber-600 text-xs md:text-sm font-bold mb-7 shadow-lg">
       <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
       <span>السلامة أولاً • الهدف صفر حوادث (Goal Zero)</span>
     </div>
 
-    <!-- العنوان الرئيسي -->
     <h1 class="text-4xl md:text-6xl font-black leading-tight tracking-tight mb-5">
-      <span class="block text-white mb-2">منصة السلامة المهنية</span>
+      <span class="block text-slate-900 mb-2">منصة السلامة المهنية</span>
       <span class="block text-amber-500">حقل الرميلة النفطي (ROO)</span>
     </h1>
 
-    <!-- الوصف -->
-    <p class="text-slate-300 text-sm md:text-lg leading-relaxed max-w-2xl mx-auto mb-9 font-medium">
+    <p class="text-slate-700 text-sm md:text-lg leading-relaxed max-w-2xl mx-auto mb-9 font-medium">
       بوابتك التفاعلية الشاملة للتعرف على مخاطر العمليات النفطية، طرق الوقاية المعتمدة، قوائم التحقق الميدانية قبل بدء العمل (Checklist)، ونظام تصاريح العمل (PTW) لحماية كل عامل في الحقل.
     </p>
 
-    <!-- الزران الرئيسيان -->
     <div class="flex flex-col gap-3.5 max-w-xl mx-auto mb-10">
-      <a href="#activities" class="w-full py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base md:text-lg flex items-center justify-center gap-2.5 shadow-xl shadow-amber-500/20 transition">
+      <button type="button" onclick="navigateTo('activities')" class="w-full py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base md:text-lg flex items-center justify-center gap-2.5 shadow-xl shadow-amber-500/20 transition">
         <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           <path d="m9 12 2 2 4-4"/>
         </svg>
         <span>استكشف الأنشطة والمخاطر</span>
-      </a>
-      <a href="#rescue" class="w-full py-3.5 px-6 rounded-2xl bg-red-600/90 hover:bg-red-500 text-white font-extrabold text-base flex items-center justify-center gap-2.5 shadow-lg shadow-red-600/20 transition">
+      </button>
+      <button type="button" onclick="navigateTo('rescue')" class="w-full py-3.5 px-6 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-base flex items-center justify-center gap-2.5 shadow-lg shadow-red-600/20 transition">
         <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
         </svg>
         <span>فريق الإنقاذ والطوارئ (Rescue Team)</span>
-      </a>
-      <a href="#supervisors" class="w-full py-4 px-6 rounded-2xl bg-[#111827] hover:bg-slate-800 border border-slate-700/80 text-white font-extrabold text-base md:text-lg flex items-center justify-center gap-2.5 transition">
-        <svg viewBox="0 0 24 24" class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      </button>
+      <button type="button" onclick="navigateTo('supervisors')" class="w-full py-4 px-6 rounded-2xl bg-white hover:bg-slate-200 border border-slate-300 text-slate-900 font-extrabold text-base md:text-lg flex items-center justify-center gap-2.5 transition">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
           <circle cx="9" cy="7" r="4"/>
           <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
           <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
         </svg>
         <span>مشرفي السلامة (HSE)</span>
-      </a>
+      </button>
+      <div class="grid grid-cols-3 gap-2.5 pt-1 text-xs md:text-sm font-extrabold">
+        <button type="button" onclick="navigateTo('gas-testing')" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-amber-500 hover:text-slate-950 border border-slate-300 text-amber-600 transition">فحص الغازات</button>
+        <button type="button" onclick="navigateTo('emergency')" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-red-600 hover:text-white border border-red-500/40 text-red-600 transition">الطوارئ</button>
+        <button type="button" onclick="navigateTo('ptw')" class="py-3 px-2 rounded-2xl bg-slate-100 hover:bg-emerald-500 hover:text-slate-950 border border-emerald-500/40 text-emerald-700 transition">تصاريح PTW</button>
+      </div>
     </div>
 
-    <!-- بطاقة مؤشرات الأداء اللحظية - HSE -->
-    <div class="bg-[#111827]/95 border border-slate-800 rounded-3xl p-5 md:p-6 shadow-2xl text-right max-w-xl mx-auto">
-      <div class="flex items-center justify-between mb-5 pb-4 border-b border-slate-800/80">
+    <div class="bg-white/95 border border-slate-200 rounded-3xl p-5 md:p-6 shadow-2xl text-right max-w-xl mx-auto">
+      <div class="flex items-center justify-between mb-5 pb-4 border-b border-slate-200">
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <h2 class="font-extrabold text-base md:text-lg text-white">مؤشرات الأداء اللحظية - HSE</h2>
+          <h2 class="font-extrabold text-base md:text-lg text-slate-900">مؤشرات الأداء اللحظية - HSE</h2>
         </div>
-        <span class="px-3 py-1 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-400 text-xs font-extrabold leading-tight text-center">
+        <span class="px-3 py-1 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-600 text-xs font-extrabold leading-tight text-center">
           ROO Live
         </span>
       </div>
 
       <div class="grid grid-cols-2 gap-4">
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 text-center">
-          <div class="text-3xl md:text-4xl font-black text-emerald-400 mb-1">0</div>
-          <div class="text-xs md:text-sm text-slate-400 font-bold">حوادث مسجلة (LTI)</div>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 md:p-5 text-center">
+          <div class="text-3xl md:text-4xl font-black text-emerald-700 mb-1">0</div>
+          <div class="text-xs md:text-sm text-slate-600 font-bold">حوادث مسجلة (LTI)</div>
         </div>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 md:p-5 text-center">
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 md:p-5 text-center">
           <div class="text-3xl md:text-4xl font-black text-amber-500 mb-1">100%</div>
-          <div class="text-xs md:text-sm text-slate-400 font-bold">الالتزام بتصاريح PTW</div>
+          <div class="text-xs md:text-sm text-slate-600 font-bold">الالتزام بتصاريح PTW</div>
         </div>
       </div>
     </div>
   </main>
 
   <!-- 1. قسم الأنشطة النفطية ومخاطرها -->
-  <section id="activities" class="max-w-6xl mx-auto px-4 py-14 border-t border-slate-800/70">
+  <section id="page-activities" class="page-section max-w-6xl mx-auto px-4 py-10">
+    <button type="button" onclick="navigateTo('home')" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-amber-600 text-xs font-extrabold transition">← رجوع للرئيسية</button>
+    
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
         <span class="text-amber-500 font-extrabold text-xs tracking-wide uppercase">High-Risk Operations</span>
-        <h3 class="text-2xl md:text-3xl font-black text-white mt-1">1. الأنشطة النفطية ومخاطرها والوقاية منها</h3>
-        <p class="text-sm text-slate-400 mt-1">مرتبة حسب الاختصاص ومستوى الخطورة — اضغط على أي نشاط لفتح التفاصيل وقائمة التحقق التفاعلية.</p>
+        <h3 class="text-2xl md:text-3xl font-black text-slate-900 mt-1">1. الأنشطة النفطية ومخاطرها والوقاية منها</h3>
+        <p class="text-sm text-slate-600 mt-1">مرتبة حسب الاختصاص ومستوى الخطورة — اضغط على أي نشاط لفتح التفاصيل وقائمة التحقق التفاعلية.</p>
       </div>
       <div class="flex flex-wrap gap-2 text-xs font-bold">
         <button onclick="filterActivities('all', this)" class="act-filter-btn px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 transition">الكل (9)</button>
-        <button onclick="filterActivities('عالية جداً', this)" class="act-filter-btn px-3.5 py-2 rounded-xl bg-slate-900 text-red-400 border border-slate-700 hover:border-red-500 transition">خطورة عالية جداً (7)</button>
-        <button onclick="filterActivities('عالية', this)" class="act-filter-btn px-3.5 py-2 rounded-xl bg-slate-900 text-amber-400 border border-slate-700 hover:border-amber-500 transition">خطورة عالية (2)</button>
+        <button onclick="filterActivities('عالية جداً', this)" class="act-filter-btn px-3.5 py-2 rounded-xl bg-slate-100 text-red-600 border border-slate-300 hover:border-red-500 transition">خطورة عالية جداً (7)</button>
+        <button onclick="filterActivities('عالية', this)" class="act-filter-btn px-3.5 py-2 rounded-xl bg-slate-100 text-amber-600 border border-slate-300 hover:border-amber-500 transition">خطورة عالية (2)</button>
       </div>
     </div>
     <div id="activities-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </section>
 
   <!-- 2. قسم فحص الغازات (Gas Testing) -->
-  <section id="gas-testing" class="max-w-6xl mx-auto px-4 py-14 border-b border-slate-800/80">
+  <section id="page-gas-testing" class="page-section max-w-6xl mx-auto px-4 py-10">
+    <button type="button" onclick="navigateTo('home')" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-amber-600 text-xs font-extrabold transition">← رجوع للرئيسية</button>
+    
     <div class="mb-8">
       <span class="text-amber-500 font-extrabold text-xs uppercase">Authorized Gas Testing (AGT)</span>
-      <h3 class="text-2xl md:text-3xl font-black text-white mt-1">فحص الغازات (Gas Testing)</h3>
-      <p class="text-sm text-slate-400 mt-1">التعرف على الغازات الخطرة في الحقول النفطية، حدودها الآمنة، خطورتها، والطريقة الميدانية المعتمدة للفحص قبل وأثناء العمل.</p>
+      <h3 class="text-2xl md:text-3xl font-black text-slate-900 mt-1">فحص الغازات (Gas Testing)</h3>
+      <p class="text-sm text-slate-600 mt-1">التعرف على الغازات الخطرة في الحقول النفطية، حدودها الآمنة، خطورتها، والطريقة الميدانية المعتمدة للفحص قبل وأثناء العمل.</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- رسم تفاعلي لجهاز كاشف الغازات الرباعي -->
-      <div class="lg:col-span-4 bg-[#111827] border border-slate-800 rounded-3xl p-5 text-center shadow-xl">
+      <div class="lg:col-span-4 bg-white border border-slate-200 rounded-3xl p-5 text-center shadow-xl">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-extrabold text-white">كاشف الغازات الرباعي</span>
-          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">4-Gas Detector</span>
+          <span class="text-xs font-extrabold text-slate-900">كاشف الغازات الرباعي</span>
+          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">4-Gas Detector</span>
         </div>
 
         <svg viewBox="0 0 220 310" class="w-full max-w-[210px] mx-auto drop-shadow-2xl">
-          <!-- الهوائي / المستشعر العلوي -->
           <rect x="64" y="14" width="92" height="18" rx="9" fill="#334155" stroke="#475569" stroke-width="2"/>
           <circle cx="88" cy="23" r="3" fill="#f59e0b"/>
           <circle cx="110" cy="23" r="3" fill="#ef4444"/>
           <circle cx="132" cy="23" r="3" fill="#10b981"/>
-
-          <!-- جسم الجهاز الخارجي -->
           <rect x="28" y="28" width="164" height="260" rx="30" fill="#f59e0b" stroke="#b45309" stroke-width="4"/>
           <rect x="38" y="38" width="144" height="240" rx="22" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
-
-          <!-- لمبات الإنذار الجانبية -->
           <rect x="22" y="64" width="8" height="36" rx="4" fill="#ef4444"/>
           <rect x="190" y="64" width="8" height="36" rx="4" fill="#ef4444"/>
-
-          <!-- شاشة LCD للقراءات -->
           <rect x="52" y="58" width="116" height="118" rx="12" fill="#020617" stroke="#334155" stroke-width="2.5"/>
           <rect x="58" y="64" width="104" height="18" rx="4" fill="#1e293b"/>
           <text x="110" y="76" text-anchor="middle" fill="#10b981" font-size="8.5" font-weight="900" font-family="sans-serif">ROO • NORMAL</text>
-
-          <!-- قراءة O2 -->
           <rect x="60" y="88" width="48" height="38" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
           <text x="84" y="102" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-weight="800" font-family="sans-serif">O2 %</text>
           <text x="84" y="119" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900" font-family="sans-serif">20.9</text>
-
-          <!-- قراءة LEL -->
           <rect x="112" y="88" width="48" height="38" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
           <text x="136" y="102" text-anchor="middle" fill="#fcd34d" font-size="8.5" font-weight="800" font-family="sans-serif">LEL %</text>
           <text x="136" y="119" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900" font-family="sans-serif">0</text>
-
-          <!-- قراءة H2S -->
           <rect x="60" y="131" width="48" height="38" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5"/>
           <text x="84" y="145" text-anchor="middle" fill="#fca5a5" font-size="8.5" font-weight="800" font-family="sans-serif">H2S</text>
           <text x="84" y="162" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900" font-family="sans-serif">0.0</text>
-
-          <!-- قراءة CO -->
           <rect x="112" y="131" width="48" height="38" rx="6" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.5"/>
           <text x="136" y="145" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-weight="800" font-family="sans-serif">CO</text>
           <text x="136" y="162" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900" font-family="sans-serif">0</text>
-
-          <!-- أزرار التحكم -->
           <circle cx="110" cy="212" r="22" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
           <text x="110" y="216" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="900" font-family="sans-serif">POWER</text>
-
           <rect x="68" y="248" width="84" height="14" rx="7" fill="#1e293b"/>
           <circle cx="84" cy="255" r="2" fill="#475569"/>
           <circle cx="96" cy="255" r="2" fill="#475569"/>
@@ -271,293 +252,442 @@
           <circle cx="136" cy="255" r="2" fill="#475569"/>
         </svg>
 
-        <p class="text-[11px] text-slate-400 mt-3 leading-relaxed">
-          يُثبّت الجهاز في <strong class="text-amber-400">منطقة التنفس (قرب الكتف/الصدر)</strong> ويجب فحصه يومياً قبل دخول مواقع العمل.
+        <p class="text-[11px] text-slate-600 mt-3 leading-relaxed">
+          يُثبّت الجهاز في <strong class="text-amber-600">منطقة التنفس (قرب الكتف/الصدر)</strong> ويجب فحصه يومياً قبل دخول مواقع العمل.
         </p>
       </div>
 
-      <!-- بطاقات الغازات الأربعة الرئيسية -->
       <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- 1. H2S -->
-        <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-red-500 rounded-2xl p-5 hover:border-red-500/60 transition">
+        <div class="bg-white border border-slate-200 border-t-4 border-t-red-500 rounded-2xl p-5 hover:border-red-500/60 transition">
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
-              <h4 class="font-extrabold text-white text-base">كبريتيد الهيدروجين</h4>
-              <span class="text-[11px] font-bold text-red-400">Hydrogen Sulfide — H₂S</span>
+              <h4 class="font-extrabold text-slate-900 text-base">كبريتيد الهيدروجين</h4>
+              <span class="text-[11px] font-bold text-red-600">Hydrogen Sulfide — H₂S</span>
             </div>
-            <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/30 whitespace-nowrap">حد الإنذار: 10 ppm</span>
+            <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-red-500/15 text-red-600 border border-red-500/30 whitespace-nowrap">حد الإنذار: 10 ppm</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed mb-2">
+          <p class="text-xs text-slate-700 leading-relaxed mb-2">
             غاز <strong>سام جداً وقابل للاشتعال</strong>، وأثقل من الهواء لذلك يتجمع في الأماكن المنخفضة والحفر والخنادق.
           </p>
-          <div class="text-[11px] text-slate-400 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
-            <strong class="text-red-400">الخطورة:</strong> يسبب فقدان حاسة الشم بسرعة عند التراكيز العالية، التسمم الفوري، وفقدان الوعي أو الوفاة.
+          <div class="text-[11px] text-slate-600 bg-slate-100 border border-slate-200 rounded-xl p-2.5">
+            <strong class="text-red-600">الخطورة:</strong> يسبب فقدان حاسة الشم بسرعة عند التراكيز العالية، التسمم الفوري، وفقدان الوعي أو الوفاة.
           </div>
         </div>
 
-        <!-- 2. O2 -->
-        <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-emerald-500 rounded-2xl p-5 hover:border-emerald-500/60 transition">
+        <div class="bg-white border border-slate-200 border-t-4 border-t-emerald-500 rounded-2xl p-5 hover:border-emerald-500/60 transition">
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
-              <h4 class="font-extrabold text-white text-base">الأكسجين</h4>
-              <span class="text-[11px] font-bold text-emerald-400">Oxygen — O₂</span>
+              <h4 class="font-extrabold text-slate-900 text-base">الأكسجين</h4>
+              <span class="text-[11px] font-bold text-emerald-700">Oxygen — O₂</span>
             </div>
-            <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">الآمن: 19.5% - 23.5%</span>
+            <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 whitespace-nowrap">الآمن: 19.5% - 23.5%</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed mb-2">
+          <p class="text-xs text-slate-700 leading-relaxed mb-2">
             النسبة الطبيعية في الهواء هي <strong>20.9%</strong>. أي انخفاض أو زيادة عن الحد الآمن يشكّل خطراً مباشراً على العاملين.
           </p>
-          <div class="text-[11px] text-slate-400 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
-            <strong class="text-emerald-400">الخطورة:</strong> النقص (&lt;19.5%) يسبب الاختناق، والزيادة (&gt;23.5%) ترفع خطر الحريق والانفجار بشكل كبير.
+          <div class="text-[11px] text-slate-600 bg-slate-100 border border-slate-200 rounded-xl p-2.5">
+            <strong class="text-emerald-700">الخطورة:</strong> النقص (&lt;19.5%) يسبب الاختناق، والزيادة (&gt;23.5%) ترفع خطر الحريق والانفجار بشكل كبير.
           </div>
         </div>
 
-        <!-- 3. LEL / CH4 -->
-        <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-amber-500 rounded-2xl p-5 hover:border-amber-500/60 transition">
+        <div class="bg-white border border-slate-200 border-t-4 border-t-amber-500 rounded-2xl p-5 hover:border-amber-500/60 transition">
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
-              <h4 class="font-extrabold text-white text-base">الغازات القابلة للاشتعال</h4>
-              <span class="text-[11px] font-bold text-amber-400">Combustible Gases — LEL / CH₄</span>
+              <h4 class="font-extrabold text-slate-900 text-base">الغازات القابلة للاشتعال</h4>
+              <span class="text-[11px] font-bold text-amber-600">Combustible Gases — LEL / CH₄</span>
             </div>
-            <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 whitespace-nowrap">الأعمال الساخنة: 0% LEL</span>
+            <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 border border-amber-500/30 whitespace-nowrap">الأعمال الساخنة: 0% LEL</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed mb-2">
+          <p class="text-xs text-slate-700 leading-relaxed mb-2">
             أبخرة هيدروكربونية وغازات (مثل الميثان CH₄) قابلة للاشتعال والانفجار عند ملامسة أي مصدر شرارة أو حرارة.
           </p>
-          <div class="text-[11px] text-slate-400 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
-            <strong class="text-amber-400">الخطورة:</strong> خطر الحريق والانفجار المفاجئ. يجب أن تكون القراءة <strong>0% LEL</strong> للأعمال الساخنة وضمن الحدود المعتمدة للدخول.
+          <div class="text-[11px] text-slate-600 bg-slate-100 border border-slate-200 rounded-xl p-2.5">
+            <strong class="text-amber-600">الخطورة:</strong> خطر الحريق والانفجار المفاجئ. يجب أن تكون القراءة <strong>0% LEL</strong> للأعمال الساخنة وضمن الحدود المعتمدة للدخول.
           </div>
         </div>
 
-        <!-- 4. CO -->
-        <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-sky-500 rounded-2xl p-5 hover:border-sky-500/60 transition">
+        <div class="bg-white border border-slate-200 border-t-4 border-t-sky-500 rounded-2xl p-5 hover:border-sky-500/60 transition">
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
-              <h4 class="font-extrabold text-white text-base">أول أكسيد الكربون</h4>
-              <span class="text-[11px] font-bold text-sky-400">Carbon Monoxide — CO</span>
+              <h4 class="font-extrabold text-slate-900 text-base">أول أكسيد الكربون</h4>
+              <span class="text-[11px] font-bold text-sky-700">Carbon Monoxide — CO</span>
             </div>
-            <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30 whitespace-nowrap">الإنذار: 25 - 35 ppm</span>
+            <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-700 border border-sky-500/30 whitespace-nowrap">الإنذار: 25 - 35 ppm</span>
           </div>
-          <p class="text-xs text-slate-300 leading-relaxed mb-2">
+          <p class="text-xs text-slate-700 leading-relaxed mb-2">
             غاز <strong>سام عديم اللون والرائحة</strong> ينتج عن الاحتراق غير الكامل للمحركات والمولدات وأعمال اللحام.
           </p>
-          <div class="text-[11px] text-slate-400 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
-            <strong class="text-sky-400">الخطورة:</strong> يمنع الدم من نقل الأكسجين مما يسبب الدوار، الصداع، فقدان الوعي، والاختناق السريع.
+          <div class="text-[11px] text-slate-600 bg-slate-100 border border-slate-200 rounded-xl p-2.5">
+            <strong class="text-sky-700">الخطورة:</strong> يمنع الدم من نقل الأكسجين مما يسبب الدوار، الصداع، فقدان الوعي، والاختناق السريع.
           </div>
         </div>
       </div>
     </div>
 
-    <!-- صندوق طريقة فحص الغازات الميدانية -->
-    <div class="mt-6 bg-[#0f172a] border border-amber-500/30 rounded-3xl p-5 md:p-6 shadow-xl">
+    <div class="mt-6 bg-slate-50 border border-amber-500/30 rounded-3xl p-5 md:p-6 shadow-xl">
       <div class="flex items-center gap-2.5 mb-4">
         <span class="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 font-black flex items-center justify-center text-sm">!</span>
         <div>
-          <h4 class="font-black text-white text-base md:text-lg">طريقة فحص الغازات الميدانية (Gas Testing Procedure)</h4>
-          <p class="text-[11px] text-slate-400">الخطوات الأربع الإلزامية قبل وأثناء العمل في حقل الرميلة النفطي</p>
+          <h4 class="font-black text-slate-900 text-base md:text-lg">طريقة فحص الغازات الميدانية (Gas Testing Procedure)</h4>
+          <p class="text-[11px] text-slate-600">الخطوات الأربع الإلزامية قبل وأثناء العمل في حقل الرميلة النفطي</p>
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
-          <div class="text-amber-400 font-black mb-1">1. المعايرة والفحص اليومي</div>
-          <p class="text-slate-300 leading-relaxed">إجراء اختبار الاستجابة (Bump Test) وتصفير الجهاز في هواء نقي (Fresh Air Zeroing) والتأكد من صلاحية شهادة المعايرة.</p>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <div class="text-amber-600 font-black mb-1">1. المعايرة والفحص اليومي</div>
+          <p class="text-slate-700 leading-relaxed">إجراء اختبار الاستجابة (Bump Test) وتصفير الجهاز في هواء نقي (Fresh Air Zeroing) والتأكد من صلاحية شهادة المعايرة.</p>
         </div>
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
-          <div class="text-amber-400 font-black mb-1">2. الفحص على 3 مستويات</div>
-          <p class="text-slate-300 leading-relaxed">الفحص في <strong>الأعلى والوسط والأسفل</strong> لاختلاف كثافة الغازات (الميثان يصعد للأعلى، وH₂S والأبخرة الثقيلة تتجمع في الأسفل).</p>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <div class="text-amber-600 font-black mb-1">2. الفحص على 3 مستويات</div>
+          <p class="text-slate-700 leading-relaxed">الفحص في <strong>الأعلى والوسط والأسفل</strong> لاختلاف كثافة الغازات (الميثان يصعد للأعلى، وH₂S والأبخرة الثقيلة تتجمع في الأسفل).</p>
         </div>
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
-          <div class="text-amber-400 font-black mb-1">3. فاحص مخوّل ومراقبة مستمرة</div>
-          <p class="text-slate-300 leading-relaxed">يجب تنفيذ الفحص بواسطة فاحص غاز مخوّل (<strong>AGT</strong>) مع استمرار المراقبة طوال فترة العمل خاصة داخل الأماكن المغلقة.</p>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <div class="text-amber-600 font-black mb-1">3. فاحص مخوّل ومراقبة مستمرة</div>
+          <p class="text-slate-700 leading-relaxed">يجب تنفيذ الفحص بواسطة فاحص غاز مخوّل (<strong>AGT</strong>) مع استمرار المراقبة طوال فترة العمل خاصة داخل الأماكن المغلقة.</p>
         </div>
-        <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4">
-          <div class="text-amber-400 font-black mb-1">4. التوثيق والإخلاء الفوري</div>
-          <p class="text-slate-300 leading-relaxed">تسجيل جميع القراءات في تصريح العمل (<strong>PTW</strong>). عند انطلاق أي إنذار، أوقف العمل فوراً وأخلِ الموقع <strong>عكس اتجاه الريح (Upwind)</strong>.</p>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <div class="text-amber-600 font-black mb-1">4. التوثيق والإخلاء الفوري</div>
+          <p class="text-slate-700 leading-relaxed">تسجيل جميع القراءات في تصريح العمل (<strong>PTW</strong>). عند انطلاق أي إنذار، أوقف العمل فوراً وأخلِ الموقع <strong>عكس اتجاه الريح (Upwind)</strong>.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 3. قسم فريق الإنقاذ والطوارئ (Rescue Team) -->
-  <section id="rescue" class="max-w-6xl mx-auto px-4 py-14 border-b border-slate-800/80">
+  <section id="page-rescue" class="page-section max-w-6xl mx-auto px-4 py-10">
+    <button type="button" onclick="navigateTo('home')" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-amber-600 text-xs font-extrabold transition">← رجوع للرئيسية</button>
+    
     <div class="mb-6">
-      <span class="text-red-400 font-extrabold text-xs uppercase tracking-wide">Emergency Response & Rescue Team</span>
-      <h3 class="text-2xl md:text-3xl font-black text-white mt-1">فريق الإنقاذ والطوارئ (Rescue Team)</h3>
-      <p class="text-sm text-slate-400 mt-1">خانة مستقلة ومفصّلة تضم: المسعف والإسعافات الأولية (DRABC / CPR / AED)، الإطفائي وطفايات الحريق، الإنقاذ فوق 3 متر (الكوجة)، والإنقاذ داخل الأماكن المغلقة (SCBA).</p>
+      <span class="text-red-600 font-extrabold text-xs uppercase tracking-wide">Emergency Response & Rescue Team</span>
+      <h3 class="text-2xl md:text-3xl font-black text-slate-900 mt-1">فريق الإنقاذ والطوارئ (Rescue Team)</h3>
+      <p class="text-sm text-slate-600 mt-1">خانة مستقلة ومفصّلة تضم: المسعف والإسعافات الأولية (DRABC / CPR / AED)، الإطفائي وطفايات الحريق، الإنقاذ فوق 3 متر (الكوجة)، والإنقاذ داخل الأماكن المغلقة (SCBA).</p>
     </div>
 
     <div class="flex flex-wrap gap-2 mb-6">
-      <button onclick="switchRescueTab('firstaid')" id="rescue-btn-firstaid" class="tab-btn-active px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border border-slate-700 transition">1. المسعف والإسعافات الأولية</button>
-      <button onclick="switchRescueTab('fire')" id="rescue-btn-fire" class="bg-slate-900 text-slate-300 border-slate-700 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border hover:border-amber-500 transition">2. الإطفائي وطفايات الحريق</button>
-      <button onclick="switchRescueTab('high3m')" id="rescue-btn-high3m" class="bg-slate-900 text-slate-300 border-slate-700 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border hover:border-amber-500 transition">3. الإنقاذ على المرتفعات (فوق ودون 3م)</button>
-      <button onclick="switchRescueTab('confined')" id="rescue-btn-confined" class="bg-slate-900 text-slate-300 border-slate-700 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border hover:border-amber-500 transition">4. الأماكن المغلقة (SCBA)</button>
+      <button onclick="switchRescueTab('firstaid')" id="rescue-btn-firstaid" class="tab-btn-active px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border border-slate-300 transition">1. المسعف والإسعافات الأولية</button>
+      <button onclick="switchRescueTab('fire')" id="rescue-btn-fire" class="bg-slate-100 text-slate-700 border-slate-300 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border hover:border-amber-500 transition">2. الإطفائي وطفايات الحريق</button>
+      <button onclick="switchRescueTab('high3m')" id="rescue-btn-high3m" class="bg-slate-100 text-slate-700 border-slate-300 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border hover:border-amber-500 transition">3. الإنقاذ على المرتفعات (فوق ودون 3م)</button>
+      <button onclick="switchRescueTab('confined')" id="rescue-btn-confined" class="bg-slate-100 text-slate-700 border-slate-300 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border hover:border-amber-500 transition">4. الأماكن المغلقة (SCBA)</button>
     </div>
 
-    <div id="rescue-content" class="bg-[#111827] border border-slate-800 rounded-3xl p-5 md:p-6 shadow-2xl"></div>
+    <div id="rescue-content" class="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-2xl"></div>
   </section>
 
-  <!-- 4. قسم بروفايلات مشرفي السلامة (HSE Supervisors) -->
-  <section id="supervisors" class="max-w-6xl mx-auto px-4 py-14 border-b border-slate-800/80">
+  <!-- 4. قسم ملفات مشرفي السلامة اليومية -->
+  <section id="page-supervisors" class="page-section max-w-6xl mx-auto px-4 py-10">
+    <button type="button" onclick="navigateTo('home')" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-amber-600 text-xs font-extrabold transition">← رجوع للرئيسية</button>
+    
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
       <div>
-        <span class="text-emerald-400 font-extrabold text-xs uppercase tracking-wide">Field Safety Leadership</span>
-        <h3 class="text-2xl md:text-3xl font-black text-white mt-1">مشرفو السلامة المهنية (HSE Supervisors)</h3>
-        <p class="text-sm text-slate-400 mt-1">فريق الإشراف الميداني على تطبيق معايير السلامة في حقل الرميلة النفطي (ROO).</p>
+        <span class="text-emerald-700 font-extrabold text-xs uppercase tracking-wide">Field Safety Leadership & Daily Logs</span>
+        <h3 class="text-2xl md:text-3xl font-black text-slate-900 mt-1">مشرفو السلامة المهنية (HSE Supervisors)</h3>
+        <p class="text-sm text-slate-600 mt-1">اضغط على أي مشرف لفتح ملفه الخاص وعرض أو إضافة أعماله اليومية مع الصور.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <input id="sup-search" oninput="renderSupervisors()" type="text" placeholder="ابحث باسم المشرف أو التخصص..." class="bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-amber-500 w-56" />
+        <input id="sup-search" oninput="renderSupervisors()" type="text" placeholder="ابحث باسم المشرف أو التخصص..." class="bg-slate-100 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-amber-500 w-52" />
         <button onclick="toggleSupervisorModal(true)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2 rounded-xl font-black text-xs transition">+ إضافة مشرف</button>
+        <button id="admin-toggle-btn" onclick="toggleAdminMode()" class="bg-slate-200 hover:bg-slate-300 border border-slate-300 text-slate-800 px-3.5 py-2 rounded-xl font-bold text-xs transition">🔒 وضع المدير (مغلق)</button>
       </div>
     </div>
+
+    <!-- عرض قائمة المشرفين -->
     <div id="supervisors-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+    <!-- عرض الملف الشخصي والأعمال اليومية للمشرف -->
+    <div id="sup-profile-view" class="hidden bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-2xl">
+      <button onclick="backToSupList()" class="mb-4 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold transition">← رجوع لقائمة المشرفين</button>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <div class="flex items-center gap-3.5">
+          <div id="prof-avatar" class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-600 flex items-center justify-center font-black text-2xl shrink-0"></div>
+          <div>
+            <h4 id="prof-name" class="text-xl font-black text-slate-900"></h4>
+            <p id="prof-role" class="text-xs font-bold text-amber-600"></p>
+            <p id="prof-area" class="text-[11px] text-slate-600 mt-0.5"></p>
+            <p id="prof-certs" class="text-[10px] font-bold text-emerald-700 mt-1"></p>
+          </div>
+        </div>
+        <button onclick="toggleAddLogForm()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2.5 rounded-xl font-black text-xs transition shrink-0">+ إضافة تقرير يومي</button>
+      </div>
+
+      <!-- إحصائيات سريعة للمشرف -->
+      <div class="grid grid-cols-3 gap-2.5 mt-4 text-center">
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3">
+          <div id="prof-stat-total" class="text-xl font-black text-amber-600">0</div>
+          <div class="text-[11px] font-bold text-slate-600">إجمالي التقارير</div>
+        </div>
+        <div class="bg-slate-100 border border-red-500/30 rounded-2xl p-3">
+          <div id="prof-stat-hazards" class="text-xl font-black text-red-600">0</div>
+          <div class="text-[11px] font-bold text-slate-600">مخاطر مرصودة</div>
+        </div>
+        <div class="bg-slate-100 border border-emerald-500/30 rounded-2xl p-3">
+          <div id="prof-stat-safe" class="text-xl font-black text-emerald-700">0</div>
+          <div class="text-[11px] font-bold text-slate-600">أعمال آمنة</div>
+        </div>
+      </div>
+
+      <!-- نموذج إضافة تقرير/عمل يومي -->
+      <div id="add-log-form" class="hidden mt-4 bg-slate-100 border border-slate-300 rounded-2xl p-4 space-y-3.5">
+        <h5 class="font-black text-amber-600 text-sm">نشر تقرير عمل يومي جديد</h5>
+
+        <!-- بيانات الموقع والشفت وPTW -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-700 font-bold mb-1">الموقع / المحطة:</label>
+            <input id="log-location-input" type="text" placeholder="مثال: DS-1 / DS-2 / منصة" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-700 font-bold mb-1">نوع الشفت:</label>
+            <select id="log-shift-input" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+              <option value="صباحي">صباحي (Day Shift)</option>
+              <option value="مسائي">مسائي (Night Shift)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-700 font-bold mb-1">رقم تصريح العمل (PTW):</label>
+            <input id="log-ptw-input" type="text" placeholder="مثال: PTW-2045" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-700 font-bold mb-1">نوع النشاط:</label>
+            <select id="log-category-input" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500">
+              <option value="محاضرة توعية (TBT)">محاضرة توعية (TBT)</option>
+              <option value="رفع وميكانيك (Lifting)">رفع وميكانيك (Lifting)</option>
+              <option value="سقالات ومرتفعات (Scaffolding)">سقالات ومرتفعات (Scaffolding)</option>
+              <option value="أماكن مغلقة (Confined Space)">أماكن مغلقة (Confined Space)</option>
+              <option value="أعمال ساخنة ولحام (Hot Work)">أعمال ساخنة ولحام (Hot Work)</option>
+              <option value="حفريات (Excavation)">حفريات (Excavation)</option>
+              <option value="كهرباء وعزل (LOTO)">كهرباء وعزل (LOTO)</option>
+              <option value="فحص غازات / طوارئ">فحص غازات / طوارئ</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-700 font-bold mb-1">عنوان العمل المنجز اليوم:</label>
+            <input id="log-title-input" type="text" placeholder="مثلاً: فحص سقالة / إشراف رفع أنابيب" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-slate-700 font-bold mb-1">تفاصيل العمل والملاحظات الميدانية:</label>
+          <textarea id="log-desc-input" rows="2" placeholder="اشرح باختصار شنو اشتغلت اليوم..." class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-emerald-700 font-bold mb-1">إرشادات السلامة والاحترازات الوقائية (Safety Controls):</label>
+          <textarea id="log-safety-input" rows="2" placeholder="مثلاً: ارتداء PPE كامل، فحص الغازات، ربط الهارنس، عزل المنطقة..." class="w-full bg-slate-50 border border-emerald-500/40 text-slate-900 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-emerald-400"></textarea>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+          <label class="block text-[11px] text-red-600 font-black">هل واجهت خطراً أثناء العمل؟</label>
+          <div class="flex flex-wrap gap-3 text-xs font-bold">
+            <label class="flex items-center gap-2 cursor-pointer text-emerald-700">
+              <input type="radio" name="log-hazard-status" value="no" checked onchange="toggleHazardDetails()" class="accent-emerald-500" />
+              <span>لا، العمل آمن</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer text-red-600">
+              <input type="radio" name="log-hazard-status" value="yes" onchange="toggleHazardDetails()" class="accent-red-500" />
+              <span>نعم، واجهت خطراً</span>
+            </label>
+          </div>
+          <div id="hazard-details-box" class="hidden space-y-2.5 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] text-slate-700 font-bold mb-1">مستوى الخطورة:</label>
+                <select id="log-hazard-level" class="w-full bg-slate-100 border border-red-500/40 text-slate-900 rounded-xl px-3 py-2 text-xs focus:outline-none">
+                  <option value="منخفض">منخفض (Low)</option>
+                  <option value="متوسط">متوسط (Medium)</option>
+                  <option value="عالي">عالي (High)</option>
+                  <option value="إيقاف عمل فوري (SWA)">إيقاف عمل فوري (Stop Work - SWA)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-700 font-bold mb-1">حالة الإجراء التصحيحي:</label>
+                <select id="log-hazard-state" class="w-full bg-slate-100 border border-slate-300 text-slate-900 rounded-xl px-3 py-2 text-xs focus:outline-none">
+                  <option value="تم الحل والإغلاق">تم الحل والإغلاق (Closed)</option>
+                  <option value="قيد المتابعة">قيد المتابعة (Open)</option>
+                </select>
+              </div>
+            </div>
+            <textarea id="log-hazard-details" rows="2" placeholder="نوع الخطر الذي رصدته أثناء العمل..." class="w-full bg-red-50/80 border border-red-500/40 text-slate-900 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-red-400"></textarea>
+            <textarea id="log-hazard-action" rows="2" placeholder="كيف تم تخطي الخطر ومعالجته (الإجراء التصحيحي)..." class="w-full bg-emerald-50/80 border border-emerald-500/40 text-slate-900 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-emerald-400"></textarea>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-slate-700 font-bold mb-1">إرفاق صورة من الميدان (اختياري):</label>
+            <input id="log-img-input" type="file" accept="image/*" class="w-full text-xs text-slate-700 file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-slate-950 file:font-bold file:cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-700 font-bold mb-1">إرفاق فيديو قصير (اختياري):</label>
+            <input id="log-video-input" type="file" accept="video/*" class="w-full text-xs text-slate-700 file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-sky-500 file:text-slate-950 file:font-bold file:cursor-pointer" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-slate-600 font-bold mb-1">أو رابط فيديو (Google Drive / YouTube غير مدرج):</label>
+          <input id="log-video-url" type="url" placeholder="https://..." class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-sky-400" />
+        </div>
+
+        <div class="flex gap-2 justify-end pt-1">
+          <button type="button" onclick="toggleAddLogForm()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إلغاء</button>
+          <button type="button" onclick="saveDailyLog()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black">نشر التقرير</button>
+        </div>
+      </div>
+
+      <!-- قائمة الأعمال اليومية -->
+      <div id="prof-logs-container" class="mt-5 space-y-3"></div>
+    </div>
   </section>
 
   <!-- 5. قسم الطوارئ -->
-  <section id="emergency" class="max-w-6xl mx-auto px-4 py-14">
-    <div class="bg-red-950/30 border border-red-500/40 rounded-3xl p-6 shadow-2xl">
+  <section id="page-emergency" class="page-section max-w-6xl mx-auto px-4 py-10">
+    <button type="button" onclick="navigateTo('home')" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-amber-600 text-xs font-extrabold transition">← رجوع للرئيسية</button>
+    
+    <div class="bg-red-50 border border-red-500/40 rounded-3xl p-6 shadow-2xl">
       <div class="flex items-center gap-3 mb-4">
         <div class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center font-black text-lg">!</div>
         <div>
-          <h3 class="text-xl md:text-2xl font-black text-white">إرشادات الطوارئ والإخلاء الفوري (Emergency)</h3>
-          <p class="text-xs text-red-300 font-semibold">التصرف السليم في الدقائق الأولى ينقذ الأرواح داخل حقل الرميلة.</p>
+          <h3 class="text-xl md:text-2xl font-black text-slate-900">إرشادات الطوارئ والإخلاء الفوري (Emergency)</h3>
+          <p class="text-xs text-red-700 font-semibold">التصرف السليم في الدقائق الأولى ينقذ الأرواح داخل حقل الرميلة.</p>
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-          <div class="text-red-400 font-black mb-1">1. أوقف العمل فوراً</div>
-          <p class="text-slate-300 leading-relaxed">أوقف المعدات ومصادر الاشتعال إن أمكن بأمان، ولا تعد أبداً لجلب الأدوات الشخصية.</p>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+          <div class="text-red-600 font-black mb-1">1. أوقف العمل فوراً</div>
+          <p class="text-slate-700 leading-relaxed">أوقف المعدات ومصادر الاشتعال إن أمكن بأمان، ولا تعد أبداً لجلب الأدوات الشخصية.</p>
         </div>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-          <div class="text-amber-400 font-black mb-1">2. الإخلاء عكس الريح</div>
-          <p class="text-slate-300 leading-relaxed">تحرك بهدوء <strong>عكس اتجاه الريح أو بشكل جانبي (Upwind / Crosswind)</strong> خصوصاً عند تسرب غاز H₂S.</p>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+          <div class="text-amber-600 font-black mb-1">2. الإخلاء عكس الريح</div>
+          <p class="text-slate-700 leading-relaxed">تحرك بهدوء <strong>عكس اتجاه الريح أو بشكل جانبي (Upwind / Crosswind)</strong> خصوصاً عند تسرب غاز H₂S.</p>
         </div>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-          <div class="text-emerald-400 font-black mb-1">3. نقطة التجمع (Muster Point)</div>
-          <p class="text-slate-300 leading-relaxed">توجه مباشرة إلى أقرب نقطة تجمع معتمدة وتأكد من تسجيل حضورك مع مشرف السلامة.</p>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+          <div class="text-emerald-700 font-black mb-1">3. نقطة التجمع (Muster Point)</div>
+          <p class="text-slate-700 leading-relaxed">توجه مباشرة إلى أقرب نقطة تجمع معتمدة وتأكد من تسجيل حضورك مع مشرف السلامة.</p>
         </div>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
-          <div class="text-sky-400 font-black mb-1">4. الإبلاغ السريع</div>
-          <p class="text-slate-300 leading-relaxed">أبلغ غرفة السيطرة والطوارئ بالـ Radio أو الهاتف المعتمد، وحدد الموقع وعدد المصابين ونوع الخطر.</p>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+          <div class="text-sky-700 font-black mb-1">4. الإبلاغ السريع</div>
+          <p class="text-slate-700 leading-relaxed">أبلغ غرفة السيطرة والطوارئ بالـ Radio أو الهاتف المعتمد، وحدد الموقع وعدد المصابين ونوع الخطر.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- قسم نظام تصاريح العمل الموحد والشامل (PTW) - في نهاية الصفحة -->
-  <section id="ptw" class="bg-[#0f172a]/85 border-t border-slate-800/80 py-14 px-4">
+  <!-- قسم نظام تصاريح العمل الموحد والشامل (PTW) -->
+  <section id="page-ptw" class="page-section bg-slate-50/90 py-10 px-4">
     <div class="max-w-6xl mx-auto space-y-8">
-      <!-- العنوان -->
+      <button type="button" onclick="navigateTo('home')" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-amber-600 text-xs font-extrabold transition">← رجوع للرئيسية</button>
+    
       <div>
         <span class="text-amber-500 font-extrabold text-xs uppercase tracking-wide">Unified Permit To Work System</span>
-        <h3 class="text-2xl md:text-3xl font-black text-white mt-1">نظام تصاريح العمل الموحد (PTW)</h3>
-        <p class="text-sm text-slate-400 mt-1">جميع أنواع التصاريح، الصلاحيات، دورة حياة التصريح، والقواعد الإلزامية قبل وأثناء وبعد العمل في حقل الرميلة النفطي (ROO).</p>
+        <h3 class="text-2xl md:text-3xl font-black text-slate-900 mt-1">نظام تصاريح العمل الموحد (PTW)</h3>
+        <p class="text-sm text-slate-600 mt-1">جميع أنواع التصاريح، الصلاحيات، دورة حياة التصريح، والقواعد الإلزامية قبل وأثناء وبعد العمل في حقل الرميلة النفطي (ROO).</p>
       </div>
 
-      <!-- 1. أنواع تصاريح العمل والشهادات الداعمة -->
       <div>
-        <h4 class="font-extrabold text-white text-base mb-4 flex items-center gap-2">
+        <h4 class="font-extrabold text-slate-900 text-base mb-4 flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
           أنواع تصاريح العمل والشهادات المرفقة
         </h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-red-500 rounded-2xl p-5">
+          <div class="bg-white border border-slate-200 border-t-4 border-t-red-500 rounded-2xl p-5">
             <div class="flex justify-between items-center mb-2">
-              <h5 class="font-extrabold text-white">العمل الساخن (Hot Work)</h5>
-              <span class="text-[11px] bg-red-500/15 text-red-400 px-2 py-0.5 rounded-full font-bold">أحمر</span>
+              <h5 class="font-extrabold text-slate-900">العمل الساخن (Hot Work)</h5>
+              <span class="text-[11px] bg-red-500/15 text-red-600 px-2 py-0.5 rounded-full font-bold">أحمر</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">اللحام، القطع، والتجليخ داخل المناطق النفطية. يتطلب فحص غازات مستمر (LEL = 0%) ومراقب حريق (Fire Watch).</p>
+            <p class="text-xs text-slate-600 leading-relaxed">اللحام، القطع، والتجليخ داخل المناطق النفطية. يتطلب فحص غازات مستمر (LEL = 0%) ومراقب حريق (Fire Watch).</p>
           </div>
-          <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-blue-500 rounded-2xl p-5">
+          <div class="bg-white border border-slate-200 border-t-4 border-t-blue-500 rounded-2xl p-5">
             <div class="flex justify-between items-center mb-2">
-              <h5 class="font-extrabold text-white">العمل البارد (Cold Work)</h5>
-              <span class="text-[11px] bg-blue-500/15 text-blue-400 px-2 py-0.5 rounded-full font-bold">أزرق</span>
+              <h5 class="font-extrabold text-slate-900">العمل البارد (Cold Work)</h5>
+              <span class="text-[11px] bg-blue-500/15 text-blue-600 px-2 py-0.5 rounded-full font-bold">أزرق</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">الصيانة الميكانيكية العامة، الطلاء، وتبديل الصمامات الباردة التي لا تُصدر شراراً أو حرارة.</p>
+            <p class="text-xs text-slate-600 leading-relaxed">الصيانة الميكانيكية العامة، الطلاء، وتبديل الصمامات الباردة التي لا تُصدر شراراً أو حرارة.</p>
           </div>
-          <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-amber-500 rounded-2xl p-5">
+          <div class="bg-white border border-slate-200 border-t-4 border-t-amber-500 rounded-2xl p-5">
             <div class="flex justify-between items-center mb-2">
-              <h5 class="font-extrabold text-white">الأماكن المغلقة (Confined Space)</h5>
-              <span class="text-[11px] bg-amber-500/15 text-amber-400 px-2 py-0.5 rounded-full font-bold">أصفر</span>
+              <h5 class="font-extrabold text-slate-900">الأماكن المغلقة (Confined Space)</h5>
+              <span class="text-[11px] bg-amber-500/15 text-amber-600 px-2 py-0.5 rounded-full font-bold">أصفر</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">دخول الخزانات، الأوعية، والخنادق العميقة. يتطلب فحص أكسجين وغازات ومراقب فتحة (Hole Watch).</p>
+            <p class="text-xs text-slate-600 leading-relaxed">دخول الخزانات، الأوعية، والخنادق العميقة. يتطلب فحص أكسجين وغازات ومراقب فتحة (Hole Watch).</p>
           </div>
-          <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-emerald-500 rounded-2xl p-5">
+          <div class="bg-white border border-slate-200 border-t-4 border-t-emerald-500 rounded-2xl p-5">
             <div class="flex justify-between items-center mb-2">
-              <h5 class="font-extrabold text-white">الحفريات (Excavation)</h5>
-              <span class="text-[11px] bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full font-bold">أخضر</span>
+              <h5 class="font-extrabold text-slate-900">الحفريات (Excavation)</h5>
+              <span class="text-[11px] bg-emerald-500/15 text-emerald-700 px-2 py-0.5 rounded-full font-bold">أخضر</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">شهادة حفر مع فحص الكابلات والأنابيب المدفونة وتدعيم الجدران قبل النزول للحفرة.</p>
+            <p class="text-xs text-slate-600 leading-relaxed">شهادة حفر مع فحص الكابلات والأنابيب المدفونة وتدعيم الجدران قبل النزول للحفرة.</p>
           </div>
-          <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-purple-500 rounded-2xl p-5">
+          <div class="bg-white border border-slate-200 border-t-4 border-t-purple-500 rounded-2xl p-5">
             <div class="flex justify-between items-center mb-2">
-              <h5 class="font-extrabold text-white">الرفع الميكانيكي (Lifting)</h5>
-              <span class="text-[11px] bg-purple-500/15 text-purple-400 px-2 py-0.5 rounded-full font-bold">بنفسجي</span>
+              <h5 class="font-extrabold text-slate-900">الرفع الميكانيكي (Lifting)</h5>
+              <span class="text-[11px] bg-purple-500/15 text-purple-600 px-2 py-0.5 rounded-full font-bold">بنفسجي</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">خطة رفع معتمدة (Lifting Plan)، فحص الرافعة والسلينكات، وتطويق منطقة الرفع مع Banksman.</p>
+            <p class="text-xs text-slate-600 leading-relaxed">خطة رفع معتمدة (Lifting Plan)، فحص الرافعة والسلينكات، وتطويق منطقة الرفع مع Banksman.</p>
           </div>
-          <div class="bg-[#111827] border border-slate-800 border-t-4 border-t-cyan-500 rounded-2xl p-5">
+          <div class="bg-white border border-slate-200 border-t-4 border-t-cyan-500 rounded-2xl p-5">
             <div class="flex justify-between items-center mb-2">
-              <h5 class="font-extrabold text-white">شهادة العزل (Isolation / LOTO)</h5>
-              <span class="text-[11px] bg-cyan-500/15 text-cyan-400 px-2 py-0.5 rounded-full font-bold">سماوي</span>
+              <h5 class="font-extrabold text-slate-900">شهادة العزل (Isolation / LOTO)</h5>
+              <span class="text-[11px] bg-cyan-500/15 text-cyan-700 px-2 py-0.5 rounded-full font-bold">سماوي</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">عزل مصادر الطاقة الكهربائية أو الميكانيكية أو الهيدروليكية ووضع الأقفال والتحقق من انعدام الطاقة.</p>
+            <p class="text-xs text-slate-600 leading-relaxed">عزل مصادر الطاقة الكهربائية أو الميكانيكية أو الهيدروليكية ووضع الأقفال والتحقق من انعدام الطاقة.</p>
           </div>
         </div>
       </div>
 
-      <!-- 2. دورة حياة تصريح العمل (Lifecycle) -->
-      <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 md:p-6">
-        <h4 class="font-extrabold text-white text-base mb-4 flex items-center gap-2">
+      <div class="bg-white border border-slate-200 rounded-3xl p-5 md:p-6">
+        <h4 class="font-extrabold text-slate-900 text-base mb-4 flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
           دورة حياة تصريح العمل (PTW Lifecycle)
         </h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-            <div class="text-amber-400 font-black mb-1">1. التقديم وتقييم المخاطر</div>
-            <p class="text-slate-300 leading-relaxed">تحديد نطاق العمل، إرفاق تحليل المخاطر (JSA / TRA)، وخطة الرفع أو العزل عند الحاجة.</p>
+          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+            <div class="text-amber-600 font-black mb-1">1. التقديم وتقييم المخاطر</div>
+            <p class="text-slate-700 leading-relaxed">تحديد نطاق العمل، إرفاق تحليل المخاطر (JSA / TRA)، وخطة الرفع أو العزل عند الحاجة.</p>
           </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-            <div class="text-amber-400 font-black mb-1">2. الفحص والموافقة الميدانية</div>
-            <p class="text-slate-300 leading-relaxed">زيارة الموقع، إجراء فحص الغازات (AGT)، والتأكد من العزل الكامل وتوافر معدات الوقاية.</p>
+          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+            <div class="text-amber-600 font-black mb-1">2. الفحص والموافقة الميدانية</div>
+            <p class="text-slate-700 leading-relaxed">زيارة الموقع، إجراء فحص الغازات (AGT)، والتأكد من العزل الكامل وتوافر معدات الوقاية.</p>
           </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-            <div class="text-amber-400 font-black mb-1">3. التنفيذ والمراقبة</div>
-            <p class="text-slate-300 leading-relaxed">إبقاء التصريح معروضاً في موقع العمل، عقد محاضرة TBT، وإيقاف العمل عند أي تغير في الظروف.</p>
+          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+            <div class="text-amber-600 font-black mb-1">3. التنفيذ والمراقبة</div>
+            <p class="text-slate-700 leading-relaxed">إبقاء التصريح معروضاً في موقع العمل، عقد محاضرة TBT، وإيقاف العمل عند أي تغير في الظروف.</p>
           </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-            <div class="text-amber-400 font-black mb-1">4. الإغلاق والتسليم</div>
-            <p class="text-slate-300 leading-relaxed">إزالة جميع الأدوات والمخلفات، فك العزل بأمان بعد التأكد من الجاهزية، وتوقيع إغلاق التصريح.</p>
+          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
+            <div class="text-amber-600 font-black mb-1">4. الإغلاق والتسليم</div>
+            <p class="text-slate-700 leading-relaxed">إزالة جميع الأدوات والمخلفات، فك العزل بأمان بعد التأكد من الجاهزية، وتوقيع إغلاق التصريح.</p>
           </div>
         </div>
       </div>
 
-      <!-- 3. الأدوار والمسؤوليات + قائمة التحقق السريعة قبل بدء العمل -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 md:p-6">
-          <h4 class="font-extrabold text-white text-base mb-3">الأدوار والمسؤوليات في نظام PTW</h4>
-          <ul class="space-y-2.5 text-xs text-slate-300">
-            <li class="bg-slate-900 border border-slate-800 rounded-xl p-3"><strong class="text-amber-400">سلطة المنطقة (Area Authority - AA):</strong> يوافق على التصريح ويضمن أمان الموقع والعزل.</li>
-            <li class="bg-slate-900 border border-slate-800 rounded-xl p-3"><strong class="text-emerald-400">مُصدر التصريح (Issuing Authority - IA):</strong> يتحقق ميدانياً من تطبيق كافة الضوابط قبل التوقيع.</li>
-            <li class="bg-slate-900 border border-slate-800 rounded-xl p-3"><strong class="text-sky-400">مستلم التصريح (Performing Authority - PA):</strong> مسؤول عن التزام فريقه بشروط التصريح وإيقاف العمل عند الخطر.</li>
-            <li class="bg-slate-900 border border-slate-800 rounded-xl p-3"><strong class="text-red-400">فاحص الغازات المخوّل (AGT):</strong> ينفذ ويوثق قراءات الغازات في التصريح قبل وأثناء العمل.</li>
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 md:p-6">
+          <h4 class="font-extrabold text-slate-900 text-base mb-3">الأدوار والمسؤوليات في نظام PTW</h4>
+          <ul class="space-y-2.5 text-xs text-slate-700">
+            <li class="bg-slate-100 border border-slate-200 rounded-xl p-3"><strong class="text-amber-600">سلطة المنطقة (Area Authority - AA):</strong> يوافق على التصريح ويضمن أمان الموقع والعزل.</li>
+            <li class="bg-slate-100 border border-slate-200 rounded-xl p-3"><strong class="text-emerald-700">مُصدر التصريح (Issuing Authority - IA):</strong> يتحقق ميدانياً من تطبيق كافة الضوابط قبل التوقيع.</li>
+            <li class="bg-slate-100 border border-slate-200 rounded-xl p-3"><strong class="text-sky-700">مستلم التصريح (Performing Authority - PA):</strong> مسؤول عن التزام فريقه بشروط التصريح وإيقاف العمل عند الخطر.</li>
+            <li class="bg-slate-100 border border-slate-200 rounded-xl p-3"><strong class="text-red-600">فاحص الغازات المخوّل (AGT):</strong> ينفذ ويوثق قراءات الغازات في التصريح قبل وأثناء العمل.</li>
           </ul>
         </div>
-        <div class="bg-[#111827] border border-amber-500/30 rounded-3xl p-5 md:p-6">
-          <h4 class="font-extrabold text-white text-base mb-3">القواعد الذهبية الإلزامية لـ PTW</h4>
-          <div class="space-y-2 text-xs text-slate-200">
-            <label class="flex items-center gap-2.5 bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer">
+        <div class="bg-white border border-amber-500/30 rounded-3xl p-5 md:p-6">
+          <h4 class="font-extrabold text-slate-900 text-base mb-3">القواعد الذهبية الإلزامية لـ PTW</h4>
+          <div class="space-y-2 text-xs text-slate-800">
+            <label class="flex items-center gap-2.5 bg-slate-100 border border-slate-200 rounded-xl p-3 cursor-pointer">
               <input type="checkbox" class="w-4 h-4 accent-amber-500" />
               <span>التصريح ساري المفعول وموقّع من جميع الأطراف المخولة.</span>
             </label>
-            <label class="flex items-center gap-2.5 bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer">
+            <label class="flex items-center gap-2.5 bg-slate-100 border border-slate-200 rounded-xl p-3 cursor-pointer">
               <input type="checkbox" class="w-4 h-4 accent-amber-500" />
               <span>جميع العزلات (LOTO) مطبّقة وتم التحقق من انعدام الطاقة.</span>
             </label>
-            <label class="flex items-center gap-2.5 bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer">
+            <label class="flex items-center gap-2.5 bg-slate-100 border border-slate-200 rounded-xl p-3 cursor-pointer">
               <input type="checkbox" class="w-4 h-4 accent-amber-500" />
               <span>فحوصات الغازات مسجلة ومطابقة للحدود الآمنة.</span>
             </label>
-            <label class="flex items-center gap-2.5 bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer">
+            <label class="flex items-center gap-2.5 bg-slate-100 border border-slate-200 rounded-xl p-3 cursor-pointer">
               <input type="checkbox" class="w-4 h-4 accent-amber-500" />
               <span>جميع العاملين حضروا محاضرة السلامة (TBT) ويفهمون المخاطر.</span>
             </label>
@@ -567,19 +697,19 @@
     </div>
   </section>
 
-  <footer class="border-t border-slate-800/80 bg-[#070b14] text-slate-500 text-center py-6 text-xs">
+  <footer class="border-t border-slate-200 bg-slate-100 text-slate-500 text-center py-6 text-xs">
     سلامة الرميلة HSE — حقل الرميلة النفطي (ROO) &copy; 2026 | الهدف صفر حوادث (Goal Zero)
   </footer>
 
   <!-- نافذة تفاصيل النشاط وقائمة التحقق -->
   <div id="activity-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-[#111827] border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
-      <div class="flex justify-between items-start gap-4 mb-4 pb-3 border-b border-slate-800">
+    <div class="bg-white border border-slate-300 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex justify-between items-start gap-4 mb-4 pb-3 border-b border-slate-200">
         <div>
-          <h4 id="modal-title" class="text-xl font-black text-white"></h4>
-          <p id="modal-subtitle" class="text-xs text-amber-400 font-bold mt-0.5"></p>
+          <h4 id="modal-title" class="text-xl font-black text-slate-900"></h4>
+          <p id="modal-subtitle" class="text-xs text-amber-600 font-bold mt-0.5"></p>
         </div>
-        <button onclick="closeModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white font-black text-xl transition">&times;</button>
+        <button onclick="closeModal()" class="w-9 h-9 rounded-xl bg-slate-200 hover:bg-red-600 text-slate-700 hover:text-white font-black text-xl transition">&times;</button>
       </div>
       <div id="modal-body" class="space-y-4"></div>
     </div>
@@ -587,27 +717,105 @@
 
   <!-- نافذة إضافة مشرف جديد -->
   <div id="sup-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-[#111827] border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl">
-      <h4 class="text-lg font-black text-white mb-4">إضافة مشرف سلامة جديد</h4>
+    <div class="bg-white border border-slate-300 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <h4 class="text-lg font-black text-slate-900 mb-4">إضافة مشرف سلامة جديد</h4>
       <form onsubmit="addSupervisor(event)" class="space-y-3">
-        <input id="sup-name" type="text" required placeholder="الاسم الكامل" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
-        <input id="sup-role" type="text" required placeholder="المسمى الوظيفي (مثال: HSE Supervisor)" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
-        <input id="sup-area" type="text" required placeholder="منطقة العمل (مثال: Lifting / Scaffolding / ROO)" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
-        <input id="sup-certs" type="text" placeholder="الشهادات (مثال: NEBOSH IGC • H₂S)" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
+        <input id="sup-name" type="text" required placeholder="الاسم الكامل" class="w-full bg-slate-100 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
+        <input id="sup-role" type="text" required placeholder="المسمى الوظيفي (مثال: HSE Supervisor)" class="w-full bg-slate-100 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
+        <input id="sup-area" type="text" required placeholder="منطقة العمل (مثال: Lifting / Scaffolding / ROO)" class="w-full bg-slate-100 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
+        <input id="sup-certs" type="text" placeholder="الشهادات (مثال: H₂S • First Aid • Rescue)" class="w-full bg-slate-100 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
         <div class="flex gap-2 justify-end pt-2">
-          <button type="button" onclick="toggleSupervisorModal(false)" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
+          <button type="button" onclick="toggleSupervisorModal(false)" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إلغاء</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black hover:bg-amber-400">حفظ</button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- نافذة رسائل بديلة عن alert / confirm -->
+  <div id="custom-msg-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]">
+    <div class="bg-white border border-slate-300 rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <div id="custom-msg-icon" class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-amber-500/20 text-amber-600 flex items-center justify-center text-2xl font-black">!</div>
+      <p id="custom-msg-text" class="text-sm font-bold text-slate-900 leading-relaxed mb-4"></p>
+      <div id="custom-msg-input-wrap" class="hidden mb-4">
+        <input id="custom-msg-input" type="password" placeholder="أدخل رمز المدير (1234)" class="w-full bg-slate-100 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 text-sm text-center focus:outline-none focus:border-amber-500" />
+      </div>
+      <div id="custom-msg-buttons" class="flex gap-2 justify-center"></div>
+    </div>
+  </div>
+
   <script>
+    // دالة إظهار رسائل أنيقة بدلاً من alert/confirm/prompt
+    function showNotice(text, icon = '✓') {
+      const m = document.getElementById('custom-msg-modal');
+      document.getElementById('custom-msg-text').innerText = text;
+      document.getElementById('custom-msg-icon').innerText = icon;
+      document.getElementById('custom-msg-input-wrap').classList.add('hidden');
+      document.getElementById('custom-msg-buttons').innerHTML = `
+        <button type="button" onclick="closeNotice()" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition">حسناً</button>
+      `;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeNotice() {
+      const m = document.getElementById('custom-msg-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function showConfirm(text, onConfirm) {
+      const m = document.getElementById('custom-msg-modal');
+      document.getElementById('custom-msg-text').innerText = text;
+      document.getElementById('custom-msg-icon').innerText = '؟';
+      document.getElementById('custom-msg-input-wrap').classList.add('hidden');
+      document.getElementById('custom-msg-buttons').innerHTML = `
+        <button type="button" onclick="closeNotice()" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">إلغاء</button>
+        <button type="button" id="custom-confirm-yes" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs">تأكيد الحذف</button>
+      `;
+      document.getElementById('custom-confirm-yes').onclick = () => {
+        closeNotice();
+        onConfirm();
+      };
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function showAdminPrompt(onSubmit) {
+      const m = document.getElementById('custom-msg-modal');
+      const inp = document.getElementById('custom-msg-input');
+      inp.value = '';
+      document.getElementById('custom-msg-text').innerText = 'أدخل رمز المدير (للتجربة اكتب 1234):';
+      document.getElementById('custom-msg-icon').innerText = '🔒';
+      document.getElementById('custom-msg-input-wrap').classList.remove('hidden');
+      document.getElementById('custom-msg-buttons').innerHTML = `
+        <button type="button" onclick="closeNotice()" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">إلغاء</button>
+        <button type="button" id="custom-prompt-ok" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs">دخول</button>
+      `;
+      document.getElementById('custom-prompt-ok').onclick = () => {
+        const val = inp.value;
+        closeNotice();
+        onSubmit(val);
+      };
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => inp.focus(), 100);
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
     function toggleMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
-    // 1. الأنشطة النفطية التسعة (مرتبة حسب الاختصاص ومستوى الخطورة)
+    // 1. الأنشطة النفطية التسعة
     const activitiesData = [
       {
         id: 'lifting',
@@ -616,7 +824,7 @@
         category: 'ميكانيك ورفع',
         risk: 'عالية جداً',
         summary: 'دمج جميع عمليات الرفع والرفع الميكانيكي بالرافعات (Cranes) والحبال والسلينكات والأوناش لتحريك الأحمال الثقيلة.',
-        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800">
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-50 border border-slate-200">
           <rect x="0" y="98" width="240" height="22" fill="#1e293b"/>
           <rect x="24" y="72" width="66" height="26" rx="4" fill="#f59e0b"/>
           <rect x="70" y="60" width="20" height="16" rx="3" fill="#d97706"/>
@@ -639,7 +847,7 @@
         category: 'مرتفعات وسقالات',
         risk: 'عالية جداً',
         summary: 'نصب وتفكيك واستخدام السقالات والمنصات المرتفعة فوق 1.8 متر مع أنظمة منع السقوط.',
-        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800">
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-50 border border-slate-200">
           <rect x="0" y="98" width="240" height="22" fill="#1e293b"/>
           <line x1="65" y1="18" x2="65" y2="98" stroke="#94a3b8" stroke-width="4"/>
           <line x1="175" y1="18" x2="175" y2="98" stroke="#94a3b8" stroke-width="4"/>
@@ -661,7 +869,7 @@
         category: 'مخاطر عالية / غازات',
         risk: 'عالية جداً',
         summary: 'دخول الخزانات، الأوعية، والخنادق العميقة ذات التهوية المحدودة ومخاطر نقص الأكسجين والغازات.',
-        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800">
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-50 border border-slate-200">
           <rect x="65" y="28" width="110" height="72" rx="18" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
           <circle cx="120" cy="64" r="20" fill="#0b1120" stroke="#94a3b8" stroke-width="3"/>
           <path d="M120 12 L94 42 M120 12 L146 42" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
@@ -678,7 +886,7 @@
         category: 'حرائق وانفجارات',
         risk: 'عالية جداً',
         summary: 'اللحام، القطع، والتجليخ داخل المناطق النفطية المصنفة لاحتمالية وجود أبخرة قابلة للاشتعال.',
-        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800">
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-50 border border-slate-200">
           <rect x="30" y="76" width="180" height="12" rx="2" fill="#475569"/>
           <line x1="160" y1="18" x2="118" y2="74" stroke="#cbd5e1" stroke-width="4"/>
           <circle cx="116" cy="76" r="10" fill="#f59e0b"/>
@@ -698,7 +906,7 @@
         category: 'كهرباء وطاقة',
         risk: 'عالية جداً',
         summary: 'صيانة وتشغيل اللوحات الكهربائية والمحولات وتطبيق نظام العزل والأقفال والتحذير.',
-        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800">
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-50 border border-slate-200">
           <rect x="76" y="18" width="88" height="84" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
           <polygon points="126,30 104,64 120,64 114,90 138,54 122,54" fill="#facc15"/>
         </svg>`,
@@ -713,7 +921,7 @@
         category: 'نفط وغاز',
         risk: 'عالية جداً',
         summary: 'العمل بالقرب من النفط الخام، الغاز الطبيعي، المكثفات، وخطوط الأنابيب الحية المضغوطة.',
-        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800">
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-50 border border-slate-200">
           <rect x="20" y="54" width="200" height="22" rx="6" fill="#334155" stroke="#64748b" stroke-width="2"/>
           <rect x="96" y="40" width="48" height="50" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
           <circle cx="120" cy="65" r="10" fill="#ef4444"/>
@@ -730,7 +938,7 @@
         category: 'ميكانيك وضغط',
         risk: 'عالية جداً',
         summary: 'اختبار متانة الأنابيب والأوعية باستخدام الماء المضغوط لكشف التسربات قبل التشغيل.',
-        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800">
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-50 border border-slate-200">
           <rect x="28" y="60" width="184" height="24" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
           <circle cx="120" cy="40" r="22" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
           <line x1="120" y1="40" x2="134" y2="28" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
@@ -747,7 +955,7 @@
         category: 'مدني وحفريات',
         risk: 'عالية',
         summary: 'حفر الخنادق والأساسات بالقرب من الكابلات الكهربائية والأنابيب النفطية المدفونة.',
-        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800">
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-50 border border-slate-200">
           <rect x="0" y="34" width="60" height="86" fill="#334155"/>
           <rect x="180" y="34" width="60" height="86" fill="#334155"/>
           <rect x="60" y="88" width="120" height="32" fill="#1e293b"/>
@@ -765,7 +973,7 @@
         category: 'ميكانيك وأنابيب',
         risk: 'عالية',
         summary: 'تمديد، لحام، وربط خطوط الأنابيب النفطية وصيانة الصمامات في الميدان.',
-        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-950 border border-slate-800">
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-50 border border-slate-200">
           <rect x="16" y="48" width="90" height="24" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
           <rect x="134" y="48" width="90" height="24" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
           <rect x="102" y="40" width="36" height="40" rx="4" fill="#f59e0b"/>
@@ -781,19 +989,19 @@
       if (!grid) return;
       const filtered = filter === 'all' ? activitiesData : activitiesData.filter(a => a.risk === filter);
       grid.innerHTML = filtered.map(a => `
-        <div class="bg-[#111827] border border-slate-800 hover:border-amber-500/60 rounded-2xl p-4 flex flex-col justify-between transition shadow-lg">
+        <div class="bg-white border border-slate-200 hover:border-amber-500/60 rounded-2xl p-4 flex flex-col justify-between transition shadow-lg">
           <div>
             ${a.svg}
             <div class="flex items-start justify-between gap-2 mt-3 mb-2">
               <div>
-                <h4 class="font-black text-white text-sm leading-snug">${a.title}</h4>
-                <span class="text-[10px] font-bold text-slate-400">${a.en}</span>
+                <h4 class="font-black text-slate-900 text-sm leading-snug">${a.title}</h4>
+                <span class="text-[10px] font-bold text-slate-600">${a.en}</span>
               </div>
-              <span class="text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap ${a.risk === 'عالية جداً' ? 'bg-red-500/15 text-red-400 border border-red-500/30' : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'}">${a.risk}</span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap ${a.risk === 'عالية جداً' ? 'bg-red-500/15 text-red-600 border border-red-500/30' : 'bg-amber-500/15 text-amber-600 border border-amber-500/30'}">${a.risk}</span>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed mb-3">${a.summary}</p>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">${a.summary}</p>
           </div>
-          <button onclick="openActivity('${a.id}')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-amber-400 font-black text-xs transition">
+          <button onclick="openActivity('${a.id}')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-slate-950 border border-slate-300 text-amber-600 font-black text-xs transition">
             عرض المخاطر وقائمة التحقق
           </button>
         </div>
@@ -803,10 +1011,10 @@
     function filterActivities(level, btn) {
       document.querySelectorAll('.act-filter-btn').forEach(b => {
         b.classList.remove('bg-amber-500', 'text-slate-950');
-        b.classList.add('bg-slate-900', 'border', 'border-slate-700');
+        b.classList.add('bg-slate-100', 'border', 'border-slate-300');
       });
       if (btn) {
-        btn.classList.remove('bg-slate-900', 'border', 'border-slate-700');
+        btn.classList.remove('bg-slate-100', 'border', 'border-slate-300');
         btn.classList.add('bg-amber-500', 'text-slate-950');
       }
       renderActivities(level);
@@ -818,22 +1026,22 @@
       document.getElementById('modal-title').innerText = a.title;
       document.getElementById('modal-subtitle').innerText = `${a.en} • ${a.category} • خطورة: ${a.risk}`;
       document.getElementById('modal-body').innerHTML = `
-        <div class="bg-red-950/30 border border-red-500/30 rounded-2xl p-4">
-          <h5 class="font-black text-red-400 text-sm mb-2">أبرز المخاطر:</h5>
-          <ul class="list-disc list-inside text-xs text-slate-200 space-y-1.5">${a.hazards.map(h => `<li>${h}</li>`).join('')}</ul>
+        <div class="bg-red-50 border border-red-500/30 rounded-2xl p-4">
+          <h5 class="font-black text-red-600 text-sm mb-2">أبرز المخاطر:</h5>
+          <ul class="list-disc list-inside text-xs text-slate-800 space-y-1.5">${a.hazards.map(h => `<li>${h}</li>`).join('')}</ul>
         </div>
-        <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-2xl p-4">
-          <h5 class="font-black text-emerald-400 text-sm mb-2">إجراءات الوقاية والتحكم:</h5>
-          <ul class="list-disc list-inside text-xs text-slate-200 space-y-1.5">${a.controls.map(c => `<li>${c}</li>`).join('')}</ul>
+        <div class="bg-emerald-50 border border-emerald-500/30 rounded-2xl p-4">
+          <h5 class="font-black text-emerald-700 text-sm mb-2">إجراءات الوقاية والتحكم:</h5>
+          <ul class="list-disc list-inside text-xs text-slate-800 space-y-1.5">${a.controls.map(c => `<li>${c}</li>`).join('')}</ul>
         </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <h5 class="font-black text-amber-400 text-sm">قائمة التحقق الميدانية (Checklist)</h5>
-            <span id="check-status" class="text-[11px] font-bold text-slate-400">0/${a.checks.length}</span>
+            <h5 class="font-black text-amber-600 text-sm">قائمة التحقق الميدانية (Checklist)</h5>
+            <span id="check-status" class="text-[11px] font-bold text-slate-600">0/${a.checks.length}</span>
           </div>
           <div class="space-y-2">
             ${a.checks.map(ch => `
-              <label class="flex items-center gap-2.5 bg-slate-950 p-2.5 rounded-xl border border-slate-800 text-xs text-slate-200 cursor-pointer">
+              <label class="flex items-center gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 cursor-pointer">
                 <input type="checkbox" class="w-4 h-4 accent-amber-500" onchange="updateCheckProgress()" />
                 <span>${ch}</span>
               </label>
@@ -859,121 +1067,22 @@
       const status = document.getElementById('check-status');
       if (status) {
         status.innerText = `نسبة الجاهزية: ${pct}% (${checked}/${boxes.length})`;
-        status.className = pct === 100 ? 'text-[11px] font-black text-emerald-400' : 'text-[11px] font-bold text-amber-400';
+        status.className = pct === 100 ? 'text-[11px] font-black text-emerald-700' : 'text-[11px] font-bold text-amber-600';
       }
     }
 
-    // 2. فريق الإنقاذ (5 تبويبات) - نسخة محسّنة برسوم SVG دقيقة ومرتبة
+    // 2. فريق الإنقاذ
     const firstAidTools = [
-      {
-        en: 'Sterile Gauze Pads',
-        ar: 'شاش معقم',
-        use: 'تغطية الجروح وامتصاص الدم والسوائل لمنع التلوث.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <rect x="12" y="16" width="56" height="48" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
-          <rect x="18" y="22" width="44" height="36" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>
-          <path d="M24 30 H56 M24 40 H56 M24 50 H56 M32 24 V56 M40 24 V56 M48 24 V56" stroke="#64748b" stroke-width="1.4" stroke-dasharray="2 2"/>
-        </svg>`
-      },
-      {
-        en: 'Roller Bandage',
-        ar: 'ضمادة ربط (رول)',
-        use: 'تثبيت الشاش المعقم والضغط الخفيف على الجروح والالتواءات.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <path d="M36 22 H66 V36 H48 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
-          <circle cx="34" cy="42" r="20" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/>
-          <circle cx="34" cy="42" r="13" fill="none" stroke="#cbd5e1" stroke-width="2"/>
-          <circle cx="34" cy="42" r="6" fill="#94a3b8"/>
-        </svg>`
-      },
-      {
-        en: 'Antiseptic Wipes',
-        ar: 'مناديل معقمة',
-        use: 'تطهير الجروح السطحية وتنظيف الجلد المحيط بها قبل التضميد.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <rect x="16" y="12" width="48" height="56" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
-          <path d="M16 24 H64" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2"/>
-          <circle cx="40" cy="44" r="14" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
-          <path d="M40 35 V53 M31 44 H49" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
-        </svg>`
-      },
-      {
-        en: 'Tourniquet',
-        ar: 'عاصبة إيقاف النزيف',
-        use: 'وقف النزيف الشديد والطارئ في الأطراف لحين وصول الإسعاف.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <rect x="8" y="34" width="64" height="14" rx="5" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
-          <rect x="30" y="26" width="20" height="30" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-          <rect x="36" y="14" width="8" height="52" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
-          <circle cx="40" cy="41" r="4" fill="#0f172a"/>
-        </svg>`
-      },
-      {
-        en: 'Burn Gel',
-        ar: 'جل الحروق',
-        use: 'تبريد وتسكين الحروق البسيطة والمتوسطة وحماية الجلد.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <path d="M26 22 H54 L50 64 H30 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"/>
-          <rect x="32" y="10" width="16" height="12" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
-          <path d="M40 33 C40 33 32 42 32 47 A8 8 0 0 0 48 47 C48 42 40 33 40 33 Z" fill="#ffffff"/>
-        </svg>`
-      },
-      {
-        en: 'Eyewash Bottle',
-        ar: 'غسول العين الطارئ',
-        use: 'غسل العين فوراً لإزالة الغبار أو الرذاذ والمواد الكيميائية.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <rect x="22" y="28" width="36" height="40" rx="8" fill="#ecfeff" stroke="#06b6d4" stroke-width="2.5"/>
-          <path d="M31 28 V16 H49 V28" fill="#0891b2"/>
-          <path d="M29 16 C29 10 51 10 51 16" fill="#0e7490"/>
-          <ellipse cx="40" cy="48" rx="11" ry="6" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
-          <circle cx="40" cy="48" r="3" fill="#0891b2"/>
-        </svg>`
-      },
-      {
-        en: 'Medical Scissors',
-        ar: 'مقص طبي',
-        use: 'قص الضمادات والملابس بأمان للوصول إلى موضع الإصابة.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <line x1="28" y1="50" x2="52" y2="14" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
-          <line x1="52" y1="50" x2="28" y2="14" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="40" cy="34" r="3" fill="#0f172a"/>
-          <circle cx="24" cy="58" r="9" fill="none" stroke="#f59e0b" stroke-width="4"/>
-          <circle cx="56" cy="58" r="9" fill="none" stroke="#f59e0b" stroke-width="4"/>
-        </svg>`
-      },
-      {
-        en: 'Disposable Gloves',
-        ar: 'قفازات طبية',
-        use: 'حماية المسعف والمصاب من العدوى والتلوث أثناء الإسعاف.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <path d="M22 64 V32 A4 4 0 0 1 30 32 V22 A4 4 0 0 1 38 22 V18 A4 4 0 0 1 46 18 V24 A4 4 0 0 1 54 24 V42 L60 36 A4 4 0 0 1 65 41 L54 58 V64 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"/>
-          <line x1="22" y1="56" x2="54" y2="56" stroke="#0284c7" stroke-width="2"/>
-        </svg>`
-      },
-      {
-        en: 'Adhesive Plasters',
-        ar: 'لصقات جروح',
-        use: 'تغطية وحماية الجروح والخدوش الصغيرة من الأتربة والبكتيريا.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <g transform="rotate(-30 40 40)">
-            <rect x="10" y="28" width="60" height="24" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
-            <rect x="28" y="31" width="24" height="18" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-            <circle cx="19" cy="36" r="1.5" fill="#c2410c"/><circle cx="19" cy="44" r="1.5" fill="#c2410c"/>
-            <circle cx="61" cy="36" r="1.5" fill="#c2410c"/><circle cx="61" cy="44" r="1.5" fill="#c2410c"/>
-          </g>
-        </svg>`
-      },
-      {
-        en: 'Cold Pack',
-        ar: 'كمادة باردة فورية',
-        use: 'تخفيف التورم والكدمات والإصابات الحرارية والإجهاد الحراري.',
-        svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto">
-          <rect x="16" y="16" width="48" height="48" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
-          <path d="M40 24 V56 M24 40 H56 M29 29 L51 51 M51 29 L29 51" stroke="#0369a1" stroke-width="2.8" stroke-linecap="round"/>
-          <circle cx="40" cy="40" r="4" fill="#ffffff"/>
-        </svg>`
-      }
+      { en: 'Sterile Gauze Pads', ar: 'شاش معقم', use: 'تغطية الجروح وامتصاص الدم والسوائل لمنع التلوث.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><rect x="12" y="16" width="56" height="48" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/><rect x="18" y="22" width="44" height="36" rx="4" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/><path d="M24 30 H56 M24 40 H56 M24 50 H56 M32 24 V56 M40 24 V56 M48 24 V56" stroke="#64748b" stroke-width="1.4" stroke-dasharray="2 2"/></svg>` },
+      { en: 'Roller Bandage', ar: 'ضمادة ربط (رول)', use: 'تثبيت الشاش المعقم والضغط الخفيف على الجروح والالتواءات.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><path d="M36 22 H66 V36 H48 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><circle cx="34" cy="42" r="20" fill="#f8fafc" stroke="#64748b" stroke-width="2.5"/><circle cx="34" cy="42" r="13" fill="none" stroke="#cbd5e1" stroke-width="2"/><circle cx="34" cy="42" r="6" fill="#94a3b8"/></svg>` },
+      { en: 'Antiseptic Wipes', ar: 'مناديل معقمة', use: 'تطهير الجروح السطحية وتنظيف الجلد المحيط بها قبل التضميد.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><rect x="16" y="12" width="48" height="56" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/><path d="M16 24 H64" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2"/><circle cx="40" cy="44" r="14" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/><path d="M40 35 V53 M31 44 H49" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/></svg>` },
+      { en: 'Tourniquet', ar: 'عاصبة إيقاف النزيف', use: 'وقف النزيف الشديد والطارئ في الأطراف لحين وصول الإسعاف.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><rect x="8" y="34" width="64" height="14" rx="5" fill="#dc2626" stroke="#991b1b" stroke-width="2"/><rect x="30" y="26" width="20" height="30" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><rect x="36" y="14" width="8" height="52" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/><circle cx="40" cy="41" r="4" fill="#0f172a"/></svg>` },
+      { en: 'Burn Gel', ar: 'جل الحروق', use: 'تبريد وتسكين الحروق البسيطة والمتوسطة وحماية الجلد.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><path d="M26 22 H54 L50 64 H30 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"/><rect x="32" y="10" width="16" height="12" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/><path d="M40 33 C40 33 32 42 32 47 A8 8 0 0 0 48 47 C48 42 40 33 40 33 Z" fill="#ffffff"/></svg>` },
+      { en: 'Eyewash Bottle', ar: 'غسول العين الطارئ', use: 'غسل العين فوراً لإزالة الغبار أو الرذاذ والمواد الكيميائية.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><rect x="22" y="28" width="36" height="40" rx="8" fill="#ecfeff" stroke="#06b6d4" stroke-width="2.5"/><path d="M31 28 V16 H49 V28" fill="#0891b2"/><path d="M29 16 C29 10 51 10 51 16" fill="#0e7490"/><ellipse cx="40" cy="48" rx="11" ry="6" fill="#ffffff" stroke="#0891b2" stroke-width="2"/><circle cx="40" cy="48" r="3" fill="#0891b2"/></svg>` },
+      { en: 'Medical Scissors', ar: 'مقص طبي', use: 'قص الضمادات والملابس بأمان للوصول إلى موضع الإصابة.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><line x1="28" y1="50" x2="52" y2="14" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/><line x1="52" y1="50" x2="28" y2="14" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="34" r="3" fill="#0f172a"/><circle cx="24" cy="58" r="9" fill="none" stroke="#f59e0b" stroke-width="4"/><circle cx="56" cy="58" r="9" fill="none" stroke="#f59e0b" stroke-width="4"/></svg>` },
+      { en: 'Disposable Gloves', ar: 'قفازات طبية', use: 'حماية المسعف والمصاب من العدوى والتلوث أثناء الإسعاف.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><path d="M22 64 V32 A4 4 0 0 1 30 32 V22 A4 4 0 0 1 38 22 V18 A4 4 0 0 1 46 18 V24 A4 4 0 0 1 54 24 V42 L60 36 A4 4 0 0 1 65 41 L54 58 V64 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5" stroke-linejoin="round"/><line x1="22" y1="56" x2="54" y2="56" stroke="#0284c7" stroke-width="2"/></svg>` },
+      { en: 'Adhesive Plasters', ar: 'لصقات جروح', use: 'تغطية وحماية الجروح والخدوش الصغيرة من الأتربة والبكتيريا.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><g transform="rotate(-30 40 40)"><rect x="10" y="28" width="60" height="24" rx="12" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/><rect x="28" y="31" width="24" height="18" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="19" cy="36" r="1.5" fill="#c2410c"/><circle cx="19" cy="44" r="1.5" fill="#c2410c"/><circle cx="61" cy="36" r="1.5" fill="#c2410c"/><circle cx="61" cy="44" r="1.5" fill="#c2410c"/></g></svg>` },
+      { en: 'Cold Pack', ar: 'كمادة باردة فورية', use: 'تخفيف التورم والكدمات والإصابات الحرارية والإجهاد الحراري.', svg: `<svg viewBox="0 0 80 80" class="w-14 h-14 mx-auto"><rect x="16" y="16" width="48" height="48" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/><path d="M40 24 V56 M24 40 H56 M29 29 L51 51 M51 29 L29 51" stroke="#0369a1" stroke-width="2.8" stroke-linecap="round"/><circle cx="40" cy="40" r="4" fill="#ffffff"/></svg>` }
     ];
 
     const extinguishersData = [
@@ -987,29 +1096,21 @@
     function buildExtinguisherSVG(ext) {
       return `
         <svg viewBox="0 0 140 205" class="w-28 h-40 mx-auto drop-shadow-xl">
-          <!-- الصمام والعتلة ومسمار الأمان -->
           <rect x="57" y="24" width="26" height="14" rx="3" fill="#475569"/>
           <path d="M48 22 L88 18 L90 25 L48 28 Z" fill="#1e293b"/>
           <path d="M60 28 L98 8" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- مسمار الأمان الأصفر -->
           <circle cx="88" cy="24" r="5" fill="none" stroke="#facc15" stroke-width="2.5"/>
           <line x1="74" y1="24" x2="83" y2="24" stroke="#facc15" stroke-width="2"/>
-          <!-- عداد الضغط -->
           <circle cx="70" cy="31" r="6" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5"/>
           <path d="M67 31 A3 3 0 0 1 73 31" fill="none" stroke="#10b981" stroke-width="2"/>
           <line x1="70" y1="31" x2="72" y2="28" stroke="#dc2626" stroke-width="1.2"/>
-          <!-- الخرطوم أو قمع CO2 -->
           ${ext.nozzle === 'horn'
             ? `<path d="M57 34 Q24 46 24 102" fill="none" stroke="#64748b" stroke-width="5.5"/><polygon points="8,102 40,102 30,140 18,140" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>`
             : `<path d="M57 34 Q26 52 26 128" fill="none" stroke="#475569" stroke-width="4.5"/><rect x="20" y="126" width="12" height="16" rx="2.5" fill="#0f172a" stroke="#334155" stroke-width="1"/>`}
-          <!-- جسم الأسطوانة -->
           <rect x="42" y="40" width="56" height="142" rx="20" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/>
-          <!-- لمعة الأسطوانة -->
           <rect x="49" y="54" width="6" height="110" rx="3" fill="#ffffff" fill-opacity="0.18"/>
-          <!-- الشريط اللوني مع الكتابة الإنجليزية -->
           <rect x="43" y="84" width="54" height="36" fill="${ext.bandColor}"/>
           <text x="70" y="106" text-anchor="middle" fill="${ext.textColor}" font-size="${ext.label.length > 8 ? '6.6' : '10'}" font-weight="900" font-family="sans-serif">${ext.label}</text>
-          <!-- القاعدة -->
           <rect x="42" y="174" width="56" height="12" rx="4" fill="#1e293b"/>
         </svg>`;
     }
@@ -1042,8 +1143,8 @@
       if (badge) {
         badge.innerText = `جاهزية الجهاز: ${pct}% (${done}/${boxes.length})`;
         badge.className = pct === 100
-          ? 'text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-          : 'text-[11px] font-black px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40';
+          ? 'text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-700 border border-emerald-500/40'
+          : 'text-[11px] font-black px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-600 border border-amber-500/40';
       }
       if (bar) {
         bar.style.width = pct + '%';
@@ -1058,73 +1159,48 @@
         const btn = document.getElementById('rescue-btn-' + t);
         if (btn) {
           btn.className = (t === tab)
-            ? 'tab-btn-active px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border border-slate-700 transition'
-            : 'bg-slate-900 text-slate-300 border-slate-700 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border hover:border-amber-500 transition';
+            ? 'tab-btn-active px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border border-slate-300 transition'
+            : 'bg-slate-100 text-slate-700 border-slate-300 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-bold border hover:border-amber-500 transition';
         }
       });
       const box = document.getElementById('rescue-content');
       if (tab === 'firstaid') {
         box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-5">
             <div>
-              <h4 class="font-black text-lg text-white">1. المسعف والإسعافات الأولية (First Aider & First Aid Kit)</h4>
-              <p class="text-xs text-slate-400 mt-0.5">آلية عمل المسعف، تقييم خطورة المصاب (DRABC)، التمييز بين الإغماء والحاجة إلى CPR و AED، وجميع الأدوات الأساسية.</p>
+              <h4 class="font-black text-lg text-slate-900">1. المسعف والإسعافات الأولية (First Aider & First Aid Kit)</h4>
+              <p class="text-xs text-slate-600 mt-0.5">آلية عمل المسعف، تقييم خطورة المصاب (DRABC)، التمييز بين الإغماء والحاجة إلى CPR و AED، وجميع الأدوات الأساسية.</p>
             </div>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Primary Survey</span>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">Primary Survey</span>
           </div>
-
-          <!-- آلية عمل المسعف وتقييم المصاب DRABC -->
           <div class="mb-6">
-            <h5 class="font-black text-amber-400 text-sm mb-3">أولاً: آلية عمل المسعف وتقييم خطر المصاب (DRABC)</h5>
+            <h5 class="font-black text-amber-600 text-sm mb-3">أولاً: آلية عمل المسعف وتقييم خطر المصاب (DRABC)</h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-              <div class="bg-slate-900 border border-slate-800 border-t-4 border-t-red-500 rounded-2xl p-3.5">
-                <div class="font-black text-red-400 text-sm mb-1">D — Danger</div>
-                <div class="font-bold text-white mb-1">الخطر</div>
-                <p class="text-slate-400 leading-relaxed">تأكد أن المكان آمن لك وللمصاب (غازات، كهرباء، سقوط أجسام) قبل الاقتراب.</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 border-t-4 border-t-amber-500 rounded-2xl p-3.5">
-                <div class="font-black text-amber-400 text-sm mb-1">R — Response</div>
-                <div class="font-bold text-white mb-1">الاستجابة</div>
-                <p class="text-slate-400 leading-relaxed">نادِ المصاب بصوت واضح واهزز كتفيه بلطف للتأكد من وعيه أو فقدانه للوعي.</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 border-t-4 border-t-sky-500 rounded-2xl p-3.5">
-                <div class="font-black text-sky-400 text-sm mb-1">A — Airway</div>
-                <div class="font-bold text-white mb-1">مجرى الهواء</div>
-                <p class="text-slate-400 leading-relaxed">افتح مجرى الهواء بإمالة الرأس ورفع الذقن، وتأكد من عدم وجود انسداد.</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 border-t-4 border-t-emerald-500 rounded-2xl p-3.5">
-                <div class="font-black text-emerald-400 text-sm mb-1">B — Breathing</div>
-                <div class="font-bold text-white mb-1">التنفس</div>
-                <p class="text-slate-400 leading-relaxed">انظر، اسمع، واشعر بالتنفس لمدة <strong>10 ثوانٍ</strong> لتمييز الإغماء عن توقف التنفس.</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 border-t-4 border-t-purple-500 rounded-2xl p-3.5">
-                <div class="font-black text-purple-400 text-sm mb-1">C — Circulation</div>
-                <div class="font-bold text-white mb-1">الدورة الدموية</div>
-                <p class="text-slate-400 leading-relaxed">افحص النبض وأوقف أي نزيف شديد فوراً باستخدام الشاش الضاغط أو Tourniquet.</p>
-              </div>
+              <div class="bg-slate-100 border border-slate-200 border-t-4 border-t-red-500 rounded-2xl p-3.5"><div class="font-black text-red-600 text-sm mb-1">D — Danger</div><div class="font-bold text-slate-900 mb-1">الخطر</div><p class="text-slate-600 leading-relaxed">تأكد أن المكان آمن لك وللمصاب (غازات، كهرباء، سقوط أجسام) قبل الاقتراب.</p></div>
+              <div class="bg-slate-100 border border-slate-200 border-t-4 border-t-amber-500 rounded-2xl p-3.5"><div class="font-black text-amber-600 text-sm mb-1">R — Response</div><div class="font-bold text-slate-900 mb-1">الاستجابة</div><p class="text-slate-600 leading-relaxed">نادِ المصاب بصوت واضح واهزز كتفيه بلطف للتأكد من وعيه أو فقدانه للوعي.</p></div>
+              <div class="bg-slate-100 border border-slate-200 border-t-4 border-t-sky-500 rounded-2xl p-3.5"><div class="font-black text-sky-700 text-sm mb-1">A — Airway</div><div class="font-bold text-slate-900 mb-1">مجرى الهواء</div><p class="text-slate-600 leading-relaxed">افتح مجرى الهواء بإمالة الرأس ورفع الذقن، وتأكد من عدم وجود انسداد.</p></div>
+              <div class="bg-slate-100 border border-slate-200 border-t-4 border-t-emerald-500 rounded-2xl p-3.5"><div class="font-black text-emerald-700 text-sm mb-1">B — Breathing</div><div class="font-bold text-slate-900 mb-1">التنفس</div><p class="text-slate-600 leading-relaxed">انظر، اسمع، واشعر بالتنفس لمدة <strong>10 ثوانٍ</strong> لتمييز الإغماء عن توقف التنفس.</p></div>
+              <div class="bg-slate-100 border border-slate-200 border-t-4 border-t-purple-500 rounded-2xl p-3.5"><div class="font-black text-purple-600 text-sm mb-1">C — Circulation</div><div class="font-bold text-slate-900 mb-1">الدورة الدموية</div><p class="text-slate-600 leading-relaxed">افحص النبض وأوقف أي نزيف شديد فوراً باستخدام الشاش الضاغط أو Tourniquet.</p></div>
             </div>
           </div>
-
-          <!-- التمييز بين الإغماء والحاجة إلى CPR و AED -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-            <div class="bg-emerald-950/25 border border-emerald-500/40 rounded-2xl p-4">
+            <div class="bg-emerald-50 border border-emerald-500/40 rounded-2xl p-4">
               <div class="flex items-center justify-between gap-2 mb-2">
-                <h5 class="font-black text-emerald-400 text-sm">حالة الإغماء (Unresponsive but Breathing)</h5>
-                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">يتنفس طبيعياً</span>
+                <h5 class="font-black text-emerald-700 text-sm">حالة الإغماء (Unresponsive but Breathing)</h5>
+                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700">يتنفس طبيعياً</span>
               </div>
-              <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5 leading-relaxed">
+              <ul class="list-disc list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
                 <li>المصاب فاقد للوعي لكنه <strong>يتنفس بشكل طبيعي</strong>.</li>
                 <li>ضعه في <strong>وضع الإفاقة (Recovery Position)</strong> لحماية مجرى الهواء.</li>
                 <li>فك الملابس الضيقة حول الرقبة والصدر وراقب تنفسه باستمرار.</li>
                 <li><strong>لا تعطه ماءً أو طعاماً</strong> أبداً حتى يفيق تماماً، وأبلغ الطوارئ.</li>
               </ul>
             </div>
-
-            <div class="bg-red-950/30 border border-red-500/40 rounded-2xl p-4">
+            <div class="bg-red-50 border border-red-500/40 rounded-2xl p-4">
               <div class="flex items-center justify-between gap-2 mb-2">
-                <h5 class="font-black text-red-400 text-sm">توقف القلب والتنفس (CPR & AED)</h5>
-                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-red-500/20 text-red-300">لا يتنفس طبيعياً</span>
+                <h5 class="font-black text-red-600 text-sm">توقف القلب والتنفس (CPR & AED)</h5>
+                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-red-500/20 text-red-700">لا يتنفس طبيعياً</span>
               </div>
-              <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5 leading-relaxed">
+              <ul class="list-disc list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
                 <li>المصاب لا يستجيب ولا يتنفس (أو تنفسه غير طبيعي).</li>
                 <li>اطلب الإسعاف فوراً وأحضر <strong>جهاز الصدمات الكهربائية الآلي (AED)</strong>.</li>
                 <li>ابدأ بـ <strong>الإنعاش القلبي الرئوي (CPR)</strong>: <strong>30 ضغطة صدرية + نفسَين إنقاذيَين</strong> (العمق 5–6 سم، السرعة 100–120 ضغطة/دقيقة).</li>
@@ -1132,218 +1208,139 @@
               </ul>
             </div>
           </div>
-
-          <!-- أدوات الإسعافات الأولية -->
           <div>
-            <h5 class="font-black text-white text-sm mb-3">ثالثاً: أدوات حقيبة الإسعافات الأولية (10 أدوات أساسية)</h5>
+            <h5 class="font-black text-slate-900 text-sm mb-3">ثالثاً: أدوات حقيبة الإسعافات الأولية (10 أدوات أساسية)</h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-              ${firstAidTools.map(t => `
-                <div class="bg-slate-900 border border-slate-800 hover:border-amber-500/60 p-3.5 rounded-2xl text-center transition">
-                  <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 mb-2.5">${t.svg}</div>
-                  <div class="font-black text-amber-400 text-xs">${t.en}</div>
-                  <div class="font-bold text-white text-xs mt-0.5">${t.ar}</div>
-                  <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">${t.use}</p>
-                </div>
-              `).join('')}
+              ${firstAidTools.map(t => `<div class="bg-slate-100 border border-slate-200 hover:border-amber-500/60 p-3.5 rounded-2xl text-center transition"><div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 mb-2.5">${t.svg}</div><div class="font-black text-amber-600 text-xs">${t.en}</div><div class="font-bold text-slate-900 text-xs mt-0.5">${t.ar}</div><p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">${t.use}</p></div>`).join('')}
             </div>
           </div>`;
       } else if (tab === 'fire') {
         box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h4 class="font-black text-lg text-white">2. الإطفائي — أنواع طفايات الحريق وآلية عملها (5 أنواع)</h4>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/30">Firefighting</span>
+            <h4 class="font-black text-lg text-slate-900">2. الإطفائي — أنواع طفايات الحريق وآلية عملها (5 أنواع)</h4>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-red-500/15 text-red-600 border border-red-500/30">Firefighting</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
-            ${extinguishersData.map(e => `
-              <div class="bg-slate-900 border border-slate-800 hover:border-red-500/50 rounded-2xl p-3.5 text-center transition flex flex-col justify-between">
-                <div>
-                  ${buildExtinguisherSVG(e)}
-                  <h5 class="font-black text-amber-400 text-sm mt-2">${e.label}</h5>
-                  <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 mt-1">${e.classTag}</span>
-                  <div class="mt-2 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-1.5 leading-snug">
-                    آلية العمل: ${e.mechanism}
-                  </div>
-                </div>
-                <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">${e.use}</p>
-              </div>
-            `).join('')}
+            ${extinguishersData.map(e => `<div class="bg-slate-100 border border-slate-200 hover:border-red-500/50 rounded-2xl p-3.5 text-center transition flex flex-col justify-between"><div>${buildExtinguisherSVG(e)}<h5 class="font-black text-amber-600 text-sm mt-2">${e.label}</h5><span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700 mt-1">${e.classTag}</span><div class="mt-2 text-[10px] font-bold text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-1.5 leading-snug">آلية العمل: ${e.mechanism}</div></div><p class="text-[11px] text-slate-600 mt-2 leading-relaxed">${e.use}</p></div>`).join('')}
           </div>
-          <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-4">
-            <h5 class="font-black text-amber-400 text-sm mb-3">قاعدة الاستخدام السريع لطفاية الحريق (PASS)</h5>
+          <div class="bg-slate-100 border border-amber-500/30 rounded-2xl p-4">
+            <h5 class="font-black text-amber-600 text-sm mb-3">قاعدة الاستخدام السريع لطفاية الحريق (PASS)</h5>
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-              <div class="bg-slate-950 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">P - Pull</strong>اسحب مسمار الأمان الأصفر من المقبض.</div>
-              <div class="bg-slate-950 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">A - Aim</strong>وجّه الفوهة نحو قاعدة اللهب وليس أعلى النار.</div>
-              <div class="bg-slate-950 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">S - Squeeze</strong>اضغط على المقبض ببطء وثبات لتشغيل الطفاية.</div>
-              <div class="bg-slate-950 border border-slate-800 rounded-xl p-3"><strong class="text-white block mb-1">S - Sweep</strong>حرّك الفوهة يميناً ويساراً حتى ينطفئ اللهب.</div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-slate-900 block mb-1">P - Pull</strong>اسحب مسمار الأمان الأصفر من المقبض.</div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-slate-900 block mb-1">A - Aim</strong>وجّه الفوهة نحو قاعدة اللهب وليس أعلى النار.</div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-slate-900 block mb-1">S - Squeeze</strong>اضغط على المقبض ببطء وثبات لتشغيل الطفاية.</div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><strong class="text-slate-900 block mb-1">S - Sweep</strong>حرّك الفوهة يميناً ويساراً حتى ينطفئ اللهب.</div>
             </div>
           </div>`;
       } else if (tab === 'high3m') {
         box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h4 class="font-black text-lg text-white">3. الإنقاذ على المرتفعات (فوق 3م بالكوجة &amp; دون 3م بالهارنس)</h4>
-              <p class="text-xs text-slate-400 mt-0.5">آلية الإنقاذ بمنظومة الكوجة (Gotcha Rescue Kit)، الإنقاذ دون 3 متر، وضوابط السلامة الميدانية.</p>
+              <h4 class="font-black text-lg text-slate-900">3. الإنقاذ على المرتفعات (فوق 3م بالكوجة &amp; دون 3م بالهارنس)</h4>
+              <p class="text-xs text-slate-600 mt-0.5">آلية الإنقاذ بمنظومة الكوجة (Gotcha Rescue Kit)، الإنقاذ دون 3 متر، وضوابط السلامة الميدانية.</p>
             </div>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Work at Height Rescue</span>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 border border-amber-500/30">Work at Height Rescue</span>
           </div>
-
-          <!-- القسم الأول: الإنقاذ فوق 3 متر باستخدام منظومة الكوجة -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-6">
-            <!-- مخطط SVG احترافي ومفصّل لمنظومة الكوجة -->
-            <div class="lg:col-span-6 bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="lg:col-span-6 bg-slate-50 border border-slate-200 rounded-2xl p-4">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-extrabold text-white">مخطط منظومة الكوجة (Gotcha Rescue Kit)</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-500/30">Height &gt; 3m</span>
+                <span class="text-xs font-extrabold text-slate-900">مخطط منظومة الكوجة (Gotcha Rescue Kit)</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-700 border border-sky-500/30">Height &gt; 3m</span>
               </div>
               <svg viewBox="0 0 380 285" class="w-full h-auto mx-auto">
-                <!-- الأرض / المنصة -->
                 <rect x="8" y="250" width="364" height="22" rx="5" fill="#1e293b"/>
                 <line x1="8" y1="250" x2="372" y2="250" stroke="#475569" stroke-width="2"/>
                 <text x="190" y="265" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="bold">سطح الأرض / المنصة الآمنة (Landing Area)</text>
-
-                <!-- العارضة العلوية ونقطة التثبيت المعتمدة -->
                 <rect x="55" y="18" width="230" height="16" rx="4" fill="#334155" stroke="#64748b" stroke-width="2"/>
                 <rect x="148" y="15" width="44" height="22" rx="4" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="2"/>
-                <text x="292" y="29" fill="#f59e0b" font-size="9.5" font-weight="900">نقطة التثبيت المعتمدة</text>
-
-                <!-- حزام الربط والكارابينر -->
+                <text x="292" y="29" fill="#d97706" font-size="9.5" font-weight="900">نقطة التثبيت المعتمدة</text>
                 <path d="M170 37 L170 50" stroke="#facc15" stroke-width="4"/>
-                <ellipse cx="170" cy="54" rx="6" ry="8" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
-
-                <!-- جسم الكوجة / البكرات -->
+                <ellipse cx="170" cy="54" rx="6" ry="8" fill="none" stroke="#64748b" stroke-width="2.5"/>
                 <rect x="150" y="62" width="40" height="32" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
                 <circle cx="162" cy="78" r="6" fill="#38bdf8"/>
                 <circle cx="178" cy="78" r="6" fill="#fb923c"/>
-                <text x="200" y="75" fill="#f8fafc" font-size="9" font-weight="800">جسم الكوجة (البكرات)</text>
-                <text x="200" y="87" fill="#94a3b8" font-size="8">Gotcha / Winch</text>
-
-                <!-- حبل الإنقاذ الرئيسي (أزرق) نحو حلقة الظهر -->
-                <line x1="162" y1="84" x2="162" y2="146" stroke="#38bdf8" stroke-width="3.5"/>
+                <text x="200" y="75" fill="#0f172a" font-size="9" font-weight="800">جسم الكوجة (البكرات)</text>
+                <text x="200" y="87" fill="#64748b" font-size="8">Gotcha / Winch</text>
+                <line x1="162" y1="84" x2="162" y2="146" stroke="#0284c7" stroke-width="3.5"/>
                 <line x1="154" y1="84" x2="154" y2="146" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="4 3"/>
-                <path d="M156 146 Q162 156 168 146" fill="none" stroke="#facc15" stroke-width="3"/>
-                <text x="64" y="122" fill="#38bdf8" font-size="9" font-weight="800">حبل الإنقاذ الرئيسي</text>
-
-                <!-- حبل التحكم والفرامل (برتقالي) نحو المنقذ 1 -->
-                <path d="M178 84 Q246 112 292 192" fill="none" stroke="#fb923c" stroke-width="3.5"/>
-                <text x="255" y="126" fill="#fb923c" font-size="9" font-weight="800">حبل التحكم (فرامل)</text>
-
-                <!-- المصاب بحزام Full Body Harness -->
+                <path d="M156 146 Q162 156 168 146" fill="none" stroke="#f59e0b" stroke-width="3"/>
+                <text x="64" y="122" fill="#0284c7" font-size="9" font-weight="800">حبل الإنقاذ الرئيسي</text>
+                <path d="M178 84 Q246 112 292 192" fill="none" stroke="#ea580c" stroke-width="3.5"/>
+                <text x="255" y="126" fill="#ea580c" font-size="9" font-weight="800">حبل التحكم (فرامل)</text>
                 <circle cx="162" cy="134" r="11" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
                 <rect x="148" y="146" width="28" height="36" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
-                <!-- أشرطة الهارنس -->
                 <line x1="148" y1="150" x2="176" y2="180" stroke="#f59e0b" stroke-width="3"/>
                 <line x1="176" y1="150" x2="148" y2="180" stroke="#f59e0b" stroke-width="3"/>
                 <circle cx="162" cy="152" r="4" fill="#facc15"/>
-                <!-- الأرجل -->
                 <line x1="155" y1="182" x2="150" y2="212" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
                 <line x1="169" y1="182" x2="174" y2="212" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
-                <text x="162" y="228" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="800">المصاب (Full Body Harness)</text>
-
-                <!-- اللانيرد الأصلي المرخي بعد الرفع الخفيف -->
+                <text x="162" y="228" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="800">المصاب (Full Body Harness)</text>
                 <path d="M148 156 Q104 166 96 108 L96 34" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 3"/>
-                <text x="20" y="152" fill="#f87171" font-size="8.5" font-weight="800">اللانيرد الأصلي</text>
-                <text x="20" y="163" fill="#fca5a5" font-size="7.5">(يُفك بعد الرفع الخفيف)</text>
-
-                <!-- المنقذ 1 على الأرض يتحكم بالحبل البرتقالي -->
+                <text x="20" y="152" fill="#dc2626" font-size="8.5" font-weight="800">اللانيرد الأصلي</text>
+                <text x="20" y="163" fill="#b91c1c" font-size="7.5">(يُفك بعد الرفع الخفيف)</text>
                 <circle cx="302" cy="184" r="9" fill="#fde68a"/>
                 <rect x="292" y="194" width="20" height="30" rx="5" fill="#10b981"/>
                 <line x1="296" y1="224" x2="294" y2="249" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
                 <line x1="308" y1="224" x2="310" y2="249" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
-                <text x="302" y="170" text-anchor="middle" fill="#10b981" font-size="8.5" font-weight="800">منقذ 1</text>
-
-                <!-- أسهم الخطوتين: 1 رفع خفيف ثم 2 إنزال تدريجي -->
+                <text x="302" y="170" text-anchor="middle" fill="#059669" font-size="8.5" font-weight="800">منقذ 1</text>
                 <path d="M126 144 L126 116" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
                 <polygon points="120,120 132,120 126,109" fill="#10b981"/>
-                <text x="116" y="110" text-anchor="end" fill="#10b981" font-size="8" font-weight="900">1. رفع خفيف لفك اللانيرد</text>
-
+                <text x="116" y="110" text-anchor="end" fill="#059669" font-size="8" font-weight="900">1. رفع خفيف لفك اللانيرد</text>
                 <path d="M198 158 L198 206" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
                 <polygon points="192,202 204,202 198,214" fill="#f59e0b"/>
-                <text x="206" y="186" fill="#f59e0b" font-size="8" font-weight="900">2. إنزال تدريجي آمن</text>
+                <text x="206" y="186" fill="#d97706" font-size="8" font-weight="900">2. إنزال تدريجي آمن</text>
               </svg>
             </div>
-
-            <!-- هيكلة الفريق وخطوات الإنقاذ فوق 3 متر -->
             <div class="lg:col-span-6 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                <div class="bg-slate-900 border border-amber-500/40 rounded-xl p-3"><strong class="text-amber-400 block mb-1">قائد الفريق (Team Leader)</strong>توجيه الفريق، التواصل اللاسلكي، وتأمين خطة الإنقاذ.</div>
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-3"><strong class="text-emerald-400 block mb-1">منقذ 1 (Rescuer 1)</strong>تشغيل جهاز الكوجة والتحكم في حبل الرفع والإنزال التدريجي.</div>
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-3"><strong class="text-sky-400 block mb-1">منقذ 2 (Rescuer 2)</strong>ربط المصاب، فك الحبل الأصلي (اللانيرد)، وتوجيهه للأرض بأمان.</div>
+                <div class="bg-slate-100 border border-amber-500/40 rounded-xl p-3"><strong class="text-amber-600 block mb-1">قائد الفريق (Team Leader)</strong>توجيه الفريق، التواصل اللاسلكي، وتأمين خطة الإنقاذ.</div>
+                <div class="bg-slate-100 border border-slate-200 rounded-xl p-3"><strong class="text-emerald-700 block mb-1">منقذ 1 (Rescuer 1)</strong>تشغيل جهاز الكوجة والتحكم في حبل الرفع والإنزال التدريجي.</div>
+                <div class="bg-slate-100 border border-slate-200 rounded-xl p-3"><strong class="text-sky-700 block mb-1">منقذ 2 (Rescuer 2)</strong>ربط المصاب، فك الحبل الأصلي (اللانيرد)، وتوجيهه للأرض بأمان.</div>
               </div>
-              <ol class="list-decimal list-inside space-y-2 text-xs text-slate-300 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+              <ol class="list-decimal list-inside space-y-2 text-xs text-slate-700 bg-slate-100 border border-slate-200 p-4 rounded-2xl">
                 <li>تأمين منطقة الإنقاذ أسفل المصاب وإبعاد غير المعنيين.</li>
                 <li>تثبيت جهاز الكوجة (Gotcha Rescue Kit) في نقطة تثبيت معتمدة أعلى المصاب.</li>
                 <li>إنزال خطاف الإنقاذ وربطه بحلقة الظهر (D-Ring) لحزام المصاب.</li>
                 <li>رفع المصاب رفعاً خفيفاً لإرخاء وفك ربطة اللانيرد الأصلية ثم إنزاله تدريجياً وبأمان للأرض.</li>
               </ol>
-              <div class="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-3.5 text-xs text-amber-200 leading-relaxed">
-                <strong class="text-amber-400 block mb-0.5">تحذير — صدمة التعليق (Suspension Trauma):</strong>
+              <div class="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed">
+                <strong class="text-amber-600 block mb-0.5">تحذير — صدمة التعليق (Suspension Trauma):</strong>
                 يجب إنزال المصاب المعلق بالحزام خلال دقائق قليلة لتفادي تجمع الدم في الساقين وهبوط الضغط وفقدان الوعي.
               </div>
             </div>
           </div>
-
-          <!-- القسم الثاني: الإنقاذ دون الثلاثة أمتار (≤ 3م) باستخدام حزام الهارنس -->
-          <div class="bg-slate-900/90 border border-emerald-500/35 rounded-2xl p-5 mb-6">
+          <div class="bg-slate-100 border border-emerald-500/35 rounded-2xl p-5 mb-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h5 class="font-black text-emerald-400 text-base">الإنقاذ دون الثلاثة أمتار (≤ 3م) باستخدام حزام الهارنس (Safety Harness)</h5>
-              <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Height ≤ 3m</span>
+              <h5 class="font-black text-emerald-700 text-base">الإنقاذ دون الثلاثة أمتار (≤ 3م) باستخدام حزام الهارنس (Safety Harness)</h5>
+              <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">Height ≤ 3m</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                <strong class="text-white block mb-1">متى يُطبّق؟</strong>
-                <p class="text-slate-400 leading-relaxed">عند حدوث سقوط أو تعلّق على ارتفاعات لا تتجاوز 3 أمتار (مثل السقالات المنخفضة أو منصات العمل القريبة من الأرض).</p>
-              </div>
-              <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-                <strong class="text-white block mb-1">طريقة تنفيذ الإنقاذ</strong>
-                <p class="text-slate-400 leading-relaxed">الوصول السريع للمصاب عبر سلم ثابت أو منصة عمل متحركة آمنة، إسناد جسم المصاب لفك الشد عن الحبل (Lanyard)، وإنزاله فوراً بمساعدة منقذَين.</p>
-              </div>
-              <div class="bg-slate-950 border border-amber-500/30 rounded-xl p-3.5">
-                <strong class="text-amber-400 block mb-1">الوقاية من صدمة التعليق</strong>
-                <p class="text-slate-300 leading-relaxed">استخدام أشرطة تخفيف الضغط (Suspension Relief Straps) إن توفرت لتقليل ضغط الحزام على الفخذين أثناء الإنقاذ السريع.</p>
-              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5"><strong class="text-slate-900 block mb-1">متى يُطبّق؟</strong><p class="text-slate-600 leading-relaxed">عند حدوث سقوط أو تعلّق على ارتفاعات لا تتجاوز 3 أمتار (مثل السقالات المنخفضة أو منصات العمل القريبة من الأرض).</p></div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5"><strong class="text-slate-900 block mb-1">طريقة تنفيذ الإنقاذ</strong><p class="text-slate-600 leading-relaxed">الوصول السريع للمصاب عبر سلم ثابت أو منصة عمل متحركة آمنة، إسناد جسم المصاب لفك الشد عن الحبل (Lanyard)، وإنزاله فوراً بمساعدة منقذَين.</p></div>
+              <div class="bg-slate-50 border border-amber-500/30 rounded-xl p-3.5"><strong class="text-amber-600 block mb-1">الوقاية من صدمة التعليق</strong><p class="text-slate-700 leading-relaxed">استخدام أشرطة تخفيف الضغط (Suspension Relief Straps) إن توفرت لتقليل ضغط الحزام على الفخذين أثناء الإنقاذ السريع.</p></div>
             </div>
           </div>
-
-          <!-- القسم الثالث: ضوابط وقواعد الإنقاذ الميدانية -->
-          <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5">
-            <h5 class="font-black text-amber-400 text-base mb-3">ضوابط وقواعد الإنقاذ الميدانية (Rescue Controls)</h5>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <h5 class="font-black text-amber-600 text-base mb-3">ضوابط وقواعد الإنقاذ الميدانية (Rescue Controls)</h5>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-              <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-                <strong class="text-white block mb-1">1. خطة إنقاذ معتمدة</strong>
-                <p class="text-slate-400 leading-relaxed">لا يبدأ أي عمل على مرتفعات بدون خطة إنقاذ مكتوبة ومعتمدة وفريق إنقاذ جاهز في الموقع.</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-                <strong class="text-white block mb-1">2. الفحص المسبق للمعدات</strong>
-                <p class="text-slate-400 leading-relaxed">فحص الكوجة والحبال والكارابينر وحزام الهارنس والتأكد من صلاحيتها (الشهادة والبطاقة / Tag).</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-                <strong class="text-white block mb-1">3. تأمين المنطقة السفلية</strong>
-                <p class="text-slate-400 leading-relaxed">تطويق منطقة الإنقاذ بشريط تحذيري لمنع دخول غير المعنيين أو خطر سقوط الأدوات.</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-                <strong class="text-white block mb-1">4. منع العمل المنفرد والإنقاذ العشوائي</strong>
-                <p class="text-slate-400 leading-relaxed">يجب وجود تواصل دائم بين Team Leader والمنقذين، وعدم المخاطرة بدخول أشخاص غير مدربين.</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-                <strong class="text-white block mb-1">5. الاستجابة لصدمة التعليق</strong>
-                <p class="text-slate-400 leading-relaxed">إنزال المصاب المعلق خلال دقائق قليلة وعدم تسطيحه فوراً بشكل أفقي (وضعه بوضعية الجلوس مع ثني الركبتين حسب تقييم المسعف).</p>
-              </div>
-              <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
-                <strong class="text-white block mb-1">6. جاهزية الإسعافات والاتصال</strong>
-                <p class="text-slate-400 leading-relaxed">توفر حقيبة الإسعافات الأولية، النقالة، وإبلاغ غرفة الطوارئ فوراً عند وقوع أي حادث.</p>
-              </div>
+              <div class="bg-slate-100 border border-slate-200 rounded-xl p-3.5"><strong class="text-slate-900 block mb-1">1. خطة إنقاذ معتمدة</strong><p class="text-slate-600 leading-relaxed">لا يبدأ أي عمل على مرتفعات بدون خطة إنقاذ مكتوبة ومعتمدة وفريق إنقاذ جاهز في الموقع.</p></div>
+              <div class="bg-slate-100 border border-slate-200 rounded-xl p-3.5"><strong class="text-slate-900 block mb-1">2. الفحص المسبق للمعدات</strong><p class="text-slate-600 leading-relaxed">فحص الكوجة والحبال والكارابينر وحزام الهارنس والتأكد من صلاحيتها (الشهادة والبطاقة / Tag).</p></div>
+              <div class="bg-slate-100 border border-slate-200 rounded-xl p-3.5"><strong class="text-slate-900 block mb-1">3. تأمين المنطقة السفلية</strong><p class="text-slate-600 leading-relaxed">تطويق منطقة الإنقاذ بشريط تحذيري لمنع دخول غير المعنيين أو خطر سقوط الأدوات.</p></div>
+              <div class="bg-slate-100 border border-slate-200 rounded-xl p-3.5"><strong class="text-slate-900 block mb-1">4. منع العمل المنفرد والإنقاذ العشوائي</strong><p class="text-slate-600 leading-relaxed">يجب وجود تواصل دائم بين Team Leader والمنقذين، وعدم المخاطرة بدخول أشخاص غير مدربين.</p></div>
+              <div class="bg-slate-100 border border-slate-200 rounded-xl p-3.5"><strong class="text-slate-900 block mb-1">5. الاستجابة لصدمة التعليق</strong><p class="text-slate-600 leading-relaxed">إنزال المصاب المعلق خلال دقائق قليلة وعدم تسطيحه فوراً بشكل أفقي (وضعه بوضعية الجلوس مع ثني الركبتين حسب تقييم المسعف).</p></div>
+              <div class="bg-slate-100 border border-slate-200 rounded-xl p-3.5"><strong class="text-slate-900 block mb-1">6. جاهزية الإسعافات والاتصال</strong><p class="text-slate-600 leading-relaxed">توفر حقيبة الإسعافات الأولية، النقالة، وإبلاغ غرفة الطوارئ فوراً عند وقوع أي حادث.</p></div>
             </div>
           </div>`;
       } else if (tab === 'confined') {
         box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h4 class="font-black text-lg text-white">4. الإنقاذ داخل الأماكن المغلقة (SCBA)</h4>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/30">Confined Space Rescue</span>
+            <h4 class="font-black text-lg text-slate-900">4. الإنقاذ داخل الأماكن المغلقة (SCBA)</h4>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-red-500/15 text-red-600 border border-red-500/30">Confined Space Rescue</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs mb-5">
-            <div class="bg-slate-900 border border-amber-500/40 rounded-xl p-3"><strong class="text-amber-400 block mb-0.5">مراقب الفتحة ومسجل الوقت (Time Keeper)</strong>تسجيل أوقات الدخول والخروج، مراقبة الغازات، والتواصل اللاسلكي.</div>
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3"><strong class="text-emerald-400 block mb-0.5">منقذ أول (Rescuer 1)</strong>الدخول بجهاز SCBA وحبل الإنقاذ للوصول السريع للمصاب.</div>
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3"><strong class="text-sky-400 block mb-0.5">منقذ ثاني (Rescuer 2)</strong>المساندة على الفتحة وإدارة الحامل الثلاثي والكوجة (Tripod & Gotcha).</div>
+            <div class="bg-slate-100 border border-amber-500/40 rounded-xl p-3"><strong class="text-amber-600 block mb-0.5">مراقب الفتحة ومسجل الوقت (Time Keeper)</strong>تسجيل أوقات الدخول والخروج، مراقبة الغازات، والتواصل اللاسلكي.</div>
+            <div class="bg-slate-100 border border-slate-200 rounded-xl p-3"><strong class="text-emerald-700 block mb-0.5">منقذ أول (Rescuer 1)</strong>الدخول بجهاز SCBA وحبل الإنقاذ للوصول السريع للمصاب.</div>
+            <div class="bg-slate-100 border border-slate-200 rounded-xl p-3"><strong class="text-sky-700 block mb-0.5">منقذ ثاني (Rescuer 2)</strong>المساندة على الفتحة وإدارة الحامل الثلاثي والكوجة (Tripod & Gotcha).</div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-6 bg-slate-950 border border-slate-800 rounded-2xl p-4 text-center">
+            <div class="lg:col-span-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
               <svg viewBox="0 0 320 265" class="w-full max-w-[310px] mx-auto">
                 <rect x="108" y="54" width="84" height="154" rx="16" fill="#334155" stroke="#475569" stroke-width="2"/>
                 <path d="M108 74 L92 150 M192 74 L208 150" stroke="#1e293b" stroke-width="10" stroke-linecap="round"/>
@@ -1369,44 +1366,95 @@
               </svg>
             </div>
             <div class="lg:col-span-6 space-y-2">
-              ${scbaParts.map(p => `
-                <div id="scba-li-${p.id}" onclick="highlightSCBA(${p.id})" onmouseover="highlightSCBA(${p.id})" class="scba-list-item p-2.5 rounded-xl border border-slate-800 bg-slate-900 cursor-pointer transition text-xs">
-                  <div class="flex items-center gap-2 font-extrabold text-white">
-                    <span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-[10px]">${p.id}</span>
-                    <span>${p.ar}</span>
-                    <span class="text-[10px] text-slate-500 mr-auto">${p.en}</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 mt-1 pr-7">${p.tip}</p>
-                </div>
-              `).join('')}
+              ${scbaParts.map(p => `<div id="scba-li-${p.id}" onclick="highlightSCBA(${p.id})" onmouseover="highlightSCBA(${p.id})" class="scba-list-item p-2.5 rounded-xl border border-slate-200 bg-slate-100 cursor-pointer transition text-xs"><div class="flex items-center gap-2 font-extrabold text-slate-900"><span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-[10px]">${p.id}</span><span>${p.ar}</span><span class="text-[10px] text-slate-500 mr-auto">${p.en}</span></div><p class="text-[11px] text-slate-600 mt-1 pr-7">${p.tip}</p></div>`).join('')}
             </div>
           </div>
-          <!-- قائمة فحص SCBA قبل الدخول مع شريط التقدم -->
-          <div class="mt-5 bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <div class="mt-5 bg-slate-100 border border-slate-200 rounded-2xl p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h5 class="font-black text-white text-sm">قائمة فحص جهاز SCBA قبل الدخول (Pre-Use Checklist)</h5>
-              <span id="scba-check-badge" class="text-[11px] font-black px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40">جاهزية الجهاز: 0% (0/4)</span>
+              <h5 class="font-black text-slate-900 text-sm">قائمة فحص جهاز SCBA قبل الدخول (Pre-Use Checklist)</h5>
+              <span id="scba-check-badge" class="text-[11px] font-black px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-600 border border-amber-500/40">جاهزية الجهاز: 0% (0/4)</span>
             </div>
-            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden mb-3 border border-slate-800">
+            <div class="w-full h-2 bg-slate-50 rounded-full overflow-hidden mb-3 border border-slate-200">
               <div id="scba-progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%;"></div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-200">
-              <label class="flex items-center gap-2 bg-slate-950 p-2.5 rounded-xl border border-slate-800 cursor-pointer"><input type="checkbox" class="scba-pre-check w-4 h-4 accent-amber-500" onchange="updateScbaCheck()" /><span>فحص ضغط الأسطوانة (280 - 300 بار).</span></label>
-              <label class="flex items-center gap-2 bg-slate-950 p-2.5 rounded-xl border border-slate-800 cursor-pointer"><input type="checkbox" class="scba-pre-check w-4 h-4 accent-amber-500" onchange="updateScbaCheck()" /><span>فحص التسرب (إغلاق الصمام ومراقبة ثبات العداد).</span></label>
-              <label class="flex items-center gap-2 bg-slate-950 p-2.5 rounded-xl border border-slate-800 cursor-pointer"><input type="checkbox" class="scba-pre-check w-4 h-4 accent-amber-500" onchange="updateScbaCheck()" /><span>اختبار صفارة الإنذار عند انخفاض الضغط لـ 55 بار.</span></label>
-              <label class="flex items-center gap-2 bg-slate-950 p-2.5 rounded-xl border border-slate-800 cursor-pointer"><input type="checkbox" class="scba-pre-check w-4 h-4 accent-amber-500" onchange="updateScbaCheck()" /><span>فحص إحكام القناع على الوجه والأحزمة.</span></label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-800">
+              <label class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="scba-pre-check w-4 h-4 accent-amber-500" onchange="updateScbaCheck()" /><span>فحص ضغط الأسطوانة (280 - 300 بار).</span></label>
+              <label class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="scba-pre-check w-4 h-4 accent-amber-500" onchange="updateScbaCheck()" /><span>فحص التسرب (إغلاق الصمام ومراقبة ثبات العداد).</span></label>
+              <label class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="scba-pre-check w-4 h-4 accent-amber-500" onchange="updateScbaCheck()" /><span>اختبار صفارة الإنذار عند انخفاض الضغط لـ 55 بار.</span></label>
+              <label class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer"><input type="checkbox" class="scba-pre-check w-4 h-4 accent-amber-500" onchange="updateScbaCheck()" /><span>فحص إحكام القناع على الوجه والأحزمة.</span></label>
             </div>
           </div>`;
         highlightSCBA(1);
       }
     }
 
-    // 3. بروفايلات مشرفي السلامة
-    let supervisors = [
-      { name: 'مرتضى محمود علي', role: 'HSE Supervisor', area: 'حقل الرميلة النفطي (ROO)', certs: 'NEBOSH IGC • H₂S • Rescue' },
-      { name: 'علي حسن كريم', role: 'HSE Supervisor', area: 'أعمال الرفع والسقالات', certs: 'IOSH • Lifting Safety' },
-      { name: 'محمد جاسم عبد', role: 'Rescue Team Leader', area: 'فريق الإنقاذ والطوارئ', certs: 'SCBA • First Aid • Firefighting' }
+    // 3. ملفات مشرفي السلامة اليومية (Profiles + Photos + Admin Mode + localStorage)
+    let isAdmin = false;
+    let currentSupId = null;
+
+    let supervisors = JSON.parse(localStorage.getItem('roo_hse_sups_v3')) || JSON.parse(localStorage.getItem('roo_hse_sups_v2')) || [
+      {
+        id: 1,
+        name: 'مرتضى محمود علي',
+        role: 'HSE Supervisor',
+        area: 'حقل الرميلة النفطي (ROO)',
+        certs: 'H₂S • Rescue • Scaffolding',
+        logs: [
+          {
+            id: 101,
+            title: 'محاضرة توعية الصباح (TBT)',
+            desc: 'تم تنفيذ محاضرة سلامة حول العمل على المرتفعات وفحص الهارنس قبل بدء العمل.',
+            safety: 'الالتزام بـ PPE كامل، فحص السقالة (Green Tag)، وربط حزام الأمان فوق 1.8 متر.',
+            hasHazard: false,
+            hazardDetails: '',
+            date: '2026-12-26',
+            img: '',
+            video: '',
+            videoUrl: ''
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: 'علي حسن كريم',
+        role: 'HSE Supervisor',
+        area: 'أعمال الرفع والسقالات',
+        certs: 'IOSH • Lifting Safety',
+        logs: []
+      },
+      {
+        id: 3,
+        name: 'محمد جاسم عبد',
+        role: 'Rescue Team Leader',
+        area: 'فريق الإنقاذ والطوارئ',
+        certs: 'SCBA • First Aid • Firefighting',
+        logs: []
+      }
     ];
+
+    function saveSupervisorsStorage() {
+      localStorage.setItem('roo_hse_sups_v3', JSON.stringify(supervisors));
+    }
+
+    function toggleAdminMode() {
+      const btn = document.getElementById('admin-toggle-btn');
+      if (!isAdmin) {
+        showAdminPrompt((pass) => {
+          if (pass !== '1234') return showNotice('رمز غير صحيح', '✕');
+          isAdmin = true;
+          btn.innerText = '🔓 وضع المدير (مفعّل)';
+          btn.className = 'bg-red-600 hover:bg-red-500 border border-red-500 text-white px-3.5 py-2 rounded-xl font-bold text-xs transition';
+          renderSupervisors();
+          if (currentSupId) renderSupProfile(currentSupId);
+        });
+      } else {
+        isAdmin = false;
+        btn.innerText = '🔒 وضع المدير (مغلق)';
+        btn.className = 'bg-slate-200 hover:bg-slate-300 border border-slate-300 text-slate-800 px-3.5 py-2 rounded-xl font-bold text-xs transition';
+        renderSupervisors();
+        if (currentSupId) renderSupProfile(currentSupId);
+      }
+    }
 
     function renderSupervisors() {
       const q = (document.getElementById('sup-search')?.value || '').trim().toLowerCase();
@@ -1414,16 +1462,254 @@
         s.name.toLowerCase().includes(q) || s.role.toLowerCase().includes(q) || s.area.toLowerCase().includes(q)
       );
       document.getElementById('supervisors-grid').innerHTML = filtered.map(s => `
-        <div class="bg-[#111827] border border-slate-800 hover:border-amber-500/50 rounded-2xl p-5 flex items-center gap-4 transition">
-          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-400 flex items-center justify-center font-black text-xl shrink-0">${s.name[0]}</div>
-          <div>
-            <h4 class="font-black text-white text-base">${s.name}</h4>
-            <p class="text-xs font-bold text-amber-400">${s.role}</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">${s.area}</p>
-            ${s.certs ? `<p class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 inline-block px-2 py-0.5 rounded mt-1.5">${s.certs}</p>` : ''}
+        <div class="bg-white border border-slate-200 hover:border-amber-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-600 flex items-center justify-center font-black text-xl shrink-0">${s.name[0]}</div>
+            <div>
+              <h4 class="font-black text-slate-900 text-base">${s.name}</h4>
+              <p class="text-xs font-bold text-amber-600">${s.role}</p>
+              <p class="text-[11px] text-slate-600 mt-0.5">${s.area}</p>
+              ${s.certs ? `<p class="text-[10px] font-bold text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 inline-block px-2 py-0.5 rounded mt-1.5">${s.certs}</p>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200">
+            <span class="text-[11px] font-bold text-slate-600">الأعمال المسجلة: <strong class="text-amber-600">${s.logs ? s.logs.length : 0}</strong></span>
+            <div class="flex gap-2">
+              <button onclick="openSupProfile(${s.id})" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition">فتح ملفه</button>
+              ${isAdmin ? `<button onclick="deleteSupervisor(${s.id})" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition">حذف</button>` : ''}
+            </div>
           </div>
         </div>
       `).join('');
+    }
+
+    function openSupProfile(id) {
+      currentSupId = id;
+      document.getElementById('supervisors-grid').classList.add('hidden');
+      document.getElementById('sup-profile-view').classList.remove('hidden');
+      document.getElementById('add-log-form').classList.add('hidden');
+      renderSupProfile(id);
+    }
+
+    function backToSupList() {
+      currentSupId = null;
+      document.getElementById('sup-profile-view').classList.add('hidden');
+      document.getElementById('supervisors-grid').classList.remove('hidden');
+      renderSupervisors();
+    }
+
+    function renderSupProfile(id) {
+      const sup = supervisors.find(s => s.id === id);
+      if (!sup) return backToSupList();
+      document.getElementById('prof-avatar').innerText = sup.name[0];
+      document.getElementById('prof-name').innerText = sup.name;
+      document.getElementById('prof-role').innerText = sup.role;
+      document.getElementById('prof-area').innerText = sup.area;
+      document.getElementById('prof-certs').innerText = sup.certs || '';
+
+      const logs = sup.logs || [];
+      const hazardCount = logs.filter(l => l.hasHazard).length;
+      const safeCount = logs.length - hazardCount;
+      document.getElementById('prof-stat-total').innerText = logs.length;
+      document.getElementById('prof-stat-hazards').innerText = hazardCount;
+      document.getElementById('prof-stat-safe').innerText = safeCount;
+
+      const container = document.getElementById('prof-logs-container');
+      if (logs.length === 0) {
+        container.innerHTML = '<div class="text-center py-8 bg-slate-50 border border-dashed border-slate-300 rounded-2xl text-xs text-slate-600">لا توجد أعمال يومية مسجلة لهذا المشرف بعد.</div>';
+        return;
+      }
+      container.innerHTML = logs.map(l => `
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+            <div>
+              <h5 class="font-black text-amber-600 text-sm">${l.title}</h5>
+              <div class="flex flex-wrap gap-2 mt-1 text-[10px] font-bold text-slate-600">
+                ${l.category ? `<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800">${l.category}</span>` : ''}
+                ${l.location ? `<span>📍 ${l.location}</span>` : ''}
+                ${l.shift ? `<span>🕒 شفت ${l.shift}</span>` : ''}
+                ${l.ptw ? `<span class="text-amber-700">📄 ${l.ptw}</span>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${l.hasHazard
+                ? `<span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-600 border border-red-500/40">⚠ ${l.hazardLevel || 'واجه خطراً'}</span>`
+                : `<span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">✓ العمل آمن</span>`}
+              <span class="text-[11px] text-slate-600 font-bold">${l.date}</span>
+            </div>
+          </div>
+
+          ${l.desc ? `<p class="text-xs text-slate-800 leading-relaxed whitespace-pre-line">${l.desc}</p>` : ''}
+
+          ${l.safety ? `
+            <div class="bg-emerald-50 border border-emerald-500/30 rounded-xl p-3 text-xs">
+              <strong class="text-emerald-700 block mb-1">إرشادات السلامة والاحترازات الوقائية:</strong>
+              <p class="text-slate-800 leading-relaxed whitespace-pre-line">${l.safety}</p>
+            </div>
+          ` : ''}
+
+          ${l.hasHazard ? `
+            <div class="bg-red-50 border border-red-500/40 rounded-xl p-3 text-xs space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-red-600">تفاصيل الخطر المرصود:</strong>
+                ${l.hazardState ? `<span class="text-[10px] font-black px-2 py-0.5 rounded ${l.hazardState.includes('الإغلاق') ? 'bg-emerald-500/20 text-emerald-700' : 'bg-amber-500/20 text-amber-700'}">${l.hazardState}</span>` : ''}
+              </div>
+              <p class="text-slate-800 leading-relaxed whitespace-pre-line">${l.hazardDetails || ''}</p>
+              ${l.hazardAction ? `<div class="pt-2 border-t border-red-500/20"><strong class="text-emerald-700 block mb-0.5">كيف تم تخطي الخطر ومعالجته:</strong><p class="text-slate-800 leading-relaxed whitespace-pre-line">${l.hazardAction}</p></div>` : ''}
+            </div>
+          ` : ''}
+
+          ${l.img ? `<img src="${l.img}" alt="صورة العمل اليومي" class="mt-2 rounded-xl max-h-72 border border-slate-300 object-cover" />` : ''}
+          ${l.video ? `<video src="${l.video}" controls class="mt-2 w-full max-h-80 rounded-xl border border-slate-300 bg-black"></video>` : ''}
+          ${l.videoUrl ? `
+            <div class="pt-1">
+              <a href="${l.videoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-700 text-xs font-bold transition">
+                <span>▶ مشاهدة الفيديو المرفق</span>
+              </a>
+            </div>
+          ` : ''}
+
+          <div class="mt-3 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <button onclick="copyLogForWhatsApp(${sup.id}, ${l.id})" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-700 text-[11px] font-bold transition">📋 نسخ التقرير للواتساب</button>
+            ${isAdmin ? `<button onclick="deleteLog(${sup.id}, ${l.id})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold">حذف التقرير</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyLogForWhatsApp(supId, logId) {
+      const sup = supervisors.find(s => s.id === supId);
+      const l = sup?.logs?.find(x => x.id === logId);
+      if (!sup || !l) return;
+      const lines = [
+        `📋 *تقرير سلامة يومي — حقل الرميلة (ROO)*`,
+        `👤 المشرف: ${sup.name}`,
+        `📅 التاريخ: ${l.date}${l.shift ? ' | شفت: ' + l.shift : ''}`,
+        l.location ? `📍 الموقع: ${l.location}` : '',
+        l.ptw ? `📄 تصريح العمل: ${l.ptw}` : '',
+        l.category ? `🏗 النشاط: ${l.category}` : '',
+        `🔹 *العمل:* ${l.title}`,
+        l.desc ? `📝 التفاصيل: ${l.desc}` : '',
+        l.safety ? `🛡️ إرشادات السلامة: ${l.safety}` : '',
+        l.hasHazard
+          ? `⚠️ *الحالة:* تم رصد خطر (${l.hazardLevel || 'خطر'})\n- الخطر: ${l.hazardDetails}\n${l.hazardAction ? '- المعالجة: ' + l.hazardAction + '\n' : ''}- الحالة: ${l.hazardState || 'تم الحل'}`
+          : `✅ *الحالة:* العمل آمن بدون مخاطر`
+      ].filter(Boolean).join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = lines;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showNotice('تم نسخ التقرير جاهزاً للإرسال على الواتساب أو التليكرام!', '📋');
+      } catch (err) {
+        showNotice('تعذر النسخ التلقائي. يمكنك تحديد النص ونسخه يدوياً.', '!');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleAddLogForm() {
+      document.getElementById('add-log-form').classList.toggle('hidden');
+    }
+
+    function toggleHazardDetails() {
+      const status = document.querySelector('input[name="log-hazard-status"]:checked')?.value || 'no';
+      document.getElementById('hazard-details-box').classList.toggle('hidden', status !== 'yes');
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveDailyLog() {
+      const location = document.getElementById('log-location-input').value.trim();
+      const shift = document.getElementById('log-shift-input').value;
+      const ptw = document.getElementById('log-ptw-input').value.trim();
+      const category = document.getElementById('log-category-input').value;
+      const title = document.getElementById('log-title-input').value.trim();
+      const desc = document.getElementById('log-desc-input').value.trim();
+      const safety = document.getElementById('log-safety-input').value.trim();
+      const hasHazard = (document.querySelector('input[name="log-hazard-status"]:checked')?.value || 'no') === 'yes';
+      const hazardLevel = hasHazard ? document.getElementById('log-hazard-level').value : '';
+      const hazardState = hasHazard ? document.getElementById('log-hazard-state').value : '';
+      const hazardDetails = hasHazard ? document.getElementById('log-hazard-details').value.trim() : '';
+      const hazardAction = hasHazard ? document.getElementById('log-hazard-action').value.trim() : '';
+      const imgInput = document.getElementById('log-img-input');
+      const videoInput = document.getElementById('log-video-input');
+      const videoUrl = document.getElementById('log-video-url').value.trim();
+
+      if (!title) return showNotice('الرجاء كتابة عنوان العمل', '!');
+      if (hasHazard && !hazardDetails) return showNotice('الرجاء كتابة تفاصيل الخطر الذي واجهته أثناء العمل', '!');
+
+      const sup = supervisors.find(s => s.id === currentSupId);
+      if (!sup) return;
+      if (!sup.logs) sup.logs = [];
+      const today = new Date().toISOString().split('T')[0];
+
+      const imgData = imgInput.files && imgInput.files[0] ? await readFileAsDataURL(imgInput.files[0]) : '';
+      const videoData = videoInput.files && videoInput.files[0] ? await readFileAsDataURL(videoInput.files[0]) : '';
+
+      try {
+        sup.logs.unshift({
+          id: Date.now(),
+          location,
+          shift,
+          ptw,
+          category,
+          title,
+          desc,
+          safety,
+          hasHazard,
+          hazardLevel,
+          hazardState,
+          hazardDetails,
+          hazardAction,
+          date: today,
+          img: imgData,
+          video: videoData,
+          videoUrl
+        });
+        saveSupervisorsStorage();
+      } catch (err) {
+        sup.logs.shift();
+        return showNotice('حجم الصورة أو الفيديو كبير على ذاكرة المتصفح المؤقتة. استخدم رابط فيديو (Google Drive / YouTube) أو ملف أصغر حجماً.', '!');
+      }
+
+      ['log-location-input','log-ptw-input','log-title-input','log-desc-input','log-safety-input','log-hazard-details','log-hazard-action','log-video-url'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.querySelector('input[name="log-hazard-status"][value="no"]').checked = true;
+      toggleHazardDetails();
+      imgInput.value = '';
+      videoInput.value = '';
+      toggleAddLogForm();
+      renderSupProfile(currentSupId);
+    }
+
+    function deleteSupervisor(id) {
+      showConfirm('هل أنت متأكد من حذف هذا المشرف؟', () => {
+        supervisors = supervisors.filter(s => s.id !== id);
+        saveSupervisorsStorage();
+        renderSupervisors();
+      });
+    }
+
+    function deleteLog(supId, logId) {
+      showConfirm('هل أنت متأكد من حذف هذا التقرير اليومي؟', () => {
+        const sup = supervisors.find(s => s.id === supId);
+        if (!sup) return;
+        sup.logs = sup.logs.filter(l => l.id !== logId);
+        saveSupervisorsStorage();
+        renderSupProfile(supId);
+      });
     }
 
     function toggleSupervisorModal(show) {
@@ -1435,11 +1721,14 @@
     function addSupervisor(e) {
       e.preventDefault();
       supervisors.push({
-        name: document.getElementById('sup-name').value,
-        role: document.getElementById('sup-role').value,
-        area: document.getElementById('sup-area').value,
-        certs: document.getElementById('sup-certs').value
+        id: Date.now(),
+        name: document.getElementById('sup-name').value.trim(),
+        role: document.getElementById('sup-role').value.trim(),
+        area: document.getElementById('sup-area').value.trim(),
+        certs: document.getElementById('sup-certs').value.trim(),
+        logs: []
       });
+      saveSupervisorsStorage();
       renderSupervisors();
       toggleSupervisorModal(false);
       e.target.reset();
@@ -1451,7 +1740,6 @@
       switchRescueTab('firstaid');
       renderSupervisors();
     });
-    // استدعاء مباشر لضمان عدم بقاء أي قسم فارغ حتى لو تم تحميل DOM مسبقاً
     renderActivities();
     switchRescueTab('firstaid');
     renderSupervisors();
